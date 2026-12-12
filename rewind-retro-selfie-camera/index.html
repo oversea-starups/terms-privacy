@@ -143,7 +143,7 @@
       <article class="document">
         <section data-lang="en">
           <h1>Rewind: Retro Selfie Camera Legal Center</h1>
-          <p class="meta">Last updated: July 31, 2026</p>
+          <p class="meta">Last updated: December 12, 2026</p>
           <p>Review the privacy policy and terms of service for Rewind: Retro Selfie Camera.</p>
           <ul>
             <li><a href="./privacy.html">Privacy Policy</a></li>
@@ -155,13 +155,14 @@
           <h2>At a glance</h2>
           <ul>
             <li>Photos and face positions are processed on your device.</li>
-            <li>No account, ads, analytics SDK, cloud sync, or photo uploads.</li>
+            <li>No sign-in is required. Rewind does not upload your media or face landmarks.</li>
+            <li>Starting with version 1.1, usage analytics are off by default. An optional ad can unlock one extra framed print after you save a free grid.</li>
             <li>Optional purchases are processed by Apple through StoreKit.</li>
           </ul>
         </section>
         <section data-lang="zh">
           <h1>Rewind: Retro Selfie Camera 法律中心</h1>
-          <p class="meta">最后更新：2026 年 7 月 31 日</p>
+          <p class="meta">最后更新：2026 年 12 月 12 日</p>
           <p>请查看 Rewind: Retro Selfie Camera 的隐私政策和服务条款。</p>
           <ul>
             <li><a href="./privacy.html">隐私政策</a></li>
@@ -173,7 +174,8 @@
           <h2>概要</h2>
           <ul>
             <li>照片和人脸位置均在设备本地处理。</li>
-            <li>无需账号，不含广告、分析 SDK、云同步或照片上传。</li>
+            <li>无需账号。Rewind 不上传你的照片、视频或人脸特征点。</li>
+            <li>自 1.1 版起，使用分析默认关闭。免费四格照保存后，可以自愿观看广告，获得一次附加相框导出。</li>
             <li>可选购买由 Apple 通过 StoreKit 处理。</li>
           </ul>
         </section>
@@ -181,17 +183,18 @@
     </div>
   </main>
   <footer>
-    <div class="wrap">Last updated: July 31, 2026</div>
+    <div class="wrap">Last updated: December 12, 2026</div>
   </footer>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var initial = params.get("lang") || localStorage.getItem("legal-pages-lang") || "en";
+      var initial = params.get("lang");
+      try { initial = initial || localStorage.getItem("legal-pages-lang"); } catch (_) {}
       function setLang(lang) {
         if (lang !== "zh") lang = "en";
         document.body.setAttribute("data-current-lang", lang);
         document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        localStorage.setItem("legal-pages-lang", lang);
+        try { localStorage.setItem("legal-pages-lang", lang); } catch (_) {}
         document.querySelectorAll("[data-set-lang]").forEach(function (button) {
           button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
         });

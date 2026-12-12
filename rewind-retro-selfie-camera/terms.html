@@ -143,7 +143,7 @@
       <article class="document">
         <section data-lang="en">
           <h1>Terms of Service</h1>
-          <p class="meta">For Rewind: Retro Selfie Camera. Last updated: July 31, 2026.</p>
+          <p class="meta">For Rewind: Retro Selfie Camera. Last updated: December 12, 2026.</p>
           <p>These Terms of Service govern your access to and use of Rewind: Retro Selfie Camera, provided by Beijing baqijiuyi Technology Co., Ltd. By using the app, you agree to these terms.</p>
 
           <h2>Use Of The Service</h2>
@@ -167,9 +167,10 @@
 
           <h2>Additional Product Terms</h2>
           <ul>
-            <li>Doggy Ears, Flower Crown, and Bright Selfie 2016 are free to capture.</li>
-            <li>Old Phone Cam and Night Flash can be previewed before an optional Pro unlock.</li>
+            <li>Free exports include six looks, the Photo Booth grid, five-second Replay ’16 and the A or B card, with a Rewind mark.</li>
+            <li>Pro removes the mark and unlocks exports of Old Phone Cam, Night Flash and six-second Photo Booth videos. You can preview them first.</li>
             <li>Restore Purchases is available in the app.</li>
+            <li>Starting in version 1.1, after saving a free grid you may choose to watch one ad for one extra Cherry frame export, when available. Pro includes this frame without ads. Skipping the offer or closing an ad leaves your saved grid intact. The reward is granted when the ad confirms completion. It is non-transferable, has no cash value, stays on this installation and is used only after the framed copy is saved to Photos. Uninstalling the app removes unused rewards.</li>
           </ul>
 
           <h2>Service Changes</h2>
@@ -192,7 +193,7 @@
         </section>
         <section data-lang="zh">
           <h1>服务条款</h1>
-          <p class="meta">适用于 Rewind: Retro Selfie Camera。最后更新：2026 年 7 月 31 日。</p>
+          <p class="meta">适用于 Rewind: Retro Selfie Camera。最后更新：2026 年 12 月 12 日。</p>
           <p>本服务条款适用于你访问和使用由 Beijing baqijiuyi Technology Co., Ltd. 提供的 Rewind: Retro Selfie Camera。使用本服务即表示你同意本条款。</p>
 
           <h2>服务使用</h2>
@@ -216,9 +217,10 @@
 
           <h2>其他产品条款</h2>
           <ul>
-            <li>小狗耳朵、花环和明亮自拍 2016 可免费拍摄。</li>
-            <li>老手机与夜间闪光可先预览，再选择是否解锁 Pro。</li>
+            <li>六种滤镜、四格照片、五秒 Replay ’16 和 A or B 对比卡可免费导出，成品带有 Rewind 标记。</li>
+            <li>Pro 可去除标记，解锁老手机、夜间闪光与六秒四连拍视频的导出。可先预览效果。</li>
             <li>应用内提供“恢复购买”。</li>
+            <li>从 1.1 版起，保存免费四格照后，如果有可用广告，你可以选择观看一则广告，获得一次樱桃相框导出。Pro 用户无需观看广告。跳过或提前关闭不会影响已保存的原图。广告确认完成后发放奖励，奖励仅在本机本次安装中使用，不可转让或兑换现金。相框成品成功存入系统相册后才扣除次数。卸载应用将移除未使用的奖励。</li>
           </ul>
 
           <h2>服务变更</h2>
@@ -243,17 +245,18 @@
     </div>
   </main>
   <footer>
-    <div class="wrap">Last updated: July 31, 2026</div>
+    <div class="wrap">Last updated: December 12, 2026</div>
   </footer>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var initial = params.get("lang") || localStorage.getItem("legal-pages-lang") || "en";
+      var initial = params.get("lang");
+      try { initial = initial || localStorage.getItem("legal-pages-lang"); } catch (_) {}
       function setLang(lang) {
         if (lang !== "zh") lang = "en";
         document.body.setAttribute("data-current-lang", lang);
         document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        localStorage.setItem("legal-pages-lang", lang);
+        try { localStorage.setItem("legal-pages-lang", lang); } catch (_) {}
         document.querySelectorAll("[data-set-lang]").forEach(function (button) {
           button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
         });
