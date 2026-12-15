@@ -5,160 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | Period Tracker: Cycle &amp; Mood</title>
   <meta name="description" content="Privacy Policy for Period Tracker: Cycle &amp; Mood">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <style>
     :root {
-      color-scheme: light;
-      --bg: #f7f7f4;
-      --text: #202124;
-      --muted: #626760;
-      --line: #d9ddd2;
-      --panel: #ffffff;
-      --accent: #0f766e;
+      color-scheme: light dark;
+      --paper:#fffaf6; --wash:#fcebe5; --text:#392532; --muted:#705565;
+      --accent:#92244e; --rule:#e6cdd2; --ink:#612140;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    @media (prefers-color-scheme: dark) {
+      :root { --paper:#211820; --wash:#352331; --text:#fff3ed; --muted:#e4c8cf;
+              --accent:#ffabc9; --rule:#624755; --ink:#ffcadb; }
     }
-    header {
-      border-bottom: 1px solid var(--line);
-      background: var(--panel);
+    * { box-sizing:border-box; }
+    html { font: 100%/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin:0; color:var(--text); background:var(--paper); overflow-wrap:anywhere; }
+    .wrap { width:min(100% - 2.25rem, 46rem); margin:auto; }
+    header { background:linear-gradient(var(--wash),var(--paper)); padding:1.25rem 0 0; }
+    .brand { display:inline-flex; align-items:center; gap:.625rem; min-height:2.75rem;
+             font-weight:700; color:var(--ink); text-decoration:none; }
+    .brand::before {
+      content:""; flex:none; width:1.55rem; height:1.55rem; border-radius:50%;
+      box-shadow:inset .48rem -.15rem 0 var(--accent);
+      background:radial-gradient(circle at 72% 42%, var(--accent) 9%, transparent 11%);
+      transform:rotate(-18deg);
     }
-    .wrap {
-      width: min(920px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 0;
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    a:hover { text-decoration: underline; }
-    .brand {
-      color: var(--text);
-      font-weight: 750;
-    }
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--panel);
-    }
-    .lang-switch button {
-      border: 0;
-      border-right: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font: inherit;
-      padding: 7px 11px;
-    }
-    .lang-switch button:last-child { border-right: 0; }
-    .lang-switch button[aria-pressed="true"] {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    main {
-      padding: 44px 0 64px;
-    }
-    .document {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: clamp(22px, 4vw, 44px);
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-    h2 {
-      margin: 34px 0 10px;
-      font-size: 1.28rem;
-      line-height: 1.25;
-      letter-spacing: 0;
-    }
-    h3 {
-      margin: 24px 0 8px;
-      font-size: 1.05rem;
-      letter-spacing: 0;
-    }
-    p { margin: 0 0 14px; }
-    ul { margin: 0 0 18px 1.2rem; padding: 0; }
-    li { margin: 6px 0; }
-    .meta {
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-    .notice {
-      border-left: 4px solid var(--accent);
-      background: #eef7f4;
-      padding: 14px 16px;
-      margin: 22px 0;
-    }
-    [data-lang] { display: none; }
-    [data-current-lang="en"] [data-lang="en"],
-    [data-current-lang="zh"] [data-lang="zh"] { display: block; }
-    footer {
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      padding: 24px 0;
-      background: var(--panel);
+    a { color:var(--accent); text-underline-offset:.2em; text-decoration-thickness:1px; }
+    a:focus-visible,select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    nav { display:flex; flex-wrap:wrap; gap:.25rem 1.2rem; padding:.9rem 0;
+          border-bottom:1px solid var(--rule); align-items:center; font-weight:550; }
+    nav a { display:flex; align-items:center; min-height:2.75rem; text-decoration:none; }
+    a:hover,nav [aria-current] { text-decoration:underline; }
+    select { max-width:100%; font:inherit; font-size:1rem; margin-inline-start:auto;
+             min-height:2.75rem; color:var(--ink); border-radius:.75rem;
+             appearance:none; -webkit-appearance:none; border:1px solid var(--muted);
+             padding:.45rem 2.25rem .45rem .8rem;
+             background:linear-gradient(45deg,transparent 48%,var(--accent) 50%) right 1.1rem top 53%/.36rem .36rem no-repeat,
+                        linear-gradient(135deg,var(--accent) 48%,transparent 50%) right .75rem top 53%/.36rem .36rem no-repeat,
+                        var(--paper); }
+    section { padding:2.2rem 0 3.2rem; }
+    h1,h2,h3 { margin:0; line-height:1.27; color:var(--ink); text-wrap:pretty; }
+    h1 { font-size:clamp(1.9rem,5vw,2.65rem); margin:0 0 1rem; }
+    #ru h1 { font-size:clamp(1.25rem,7.4vw,2.65rem); text-wrap:balance; }
+    h2 { font-size:1.28rem; margin:2.2rem 0 .6rem; }
+    h3 { font-size:1.1rem; margin:1.7rem 0 .5rem; }
+    p,ul { margin:0 0 .9rem; }
+    ul { padding-inline-start:1.35rem; }
+    li { margin:.35rem 0; }
+    .meta,footer { color:var(--muted); }
+    .notice { background:var(--wash); border-inline-start:3px solid var(--accent);
+              border-radius:0 .9rem .9rem 0; padding:1rem; margin:1.25rem 0; }
+    .notice p:last-child { margin:0; }
+    .notice a { display:inline-flex; align-items:center; min-height:2.75rem; max-width:100%; }
+    footer { border-top:1px solid var(--rule); padding:1.2rem 0 2rem; }
+    @media (max-width:32rem) {
+      .wrap { width:calc(100% - 2rem); }
+      header { padding-top:.65rem; }
+      nav { gap:.2rem .9rem; padding:.45rem 0 .8rem; }
+      select { margin-inline-start:0; }
+      section { padding:1.6rem 0 2.5rem; }
+      h2 { margin-top:1.7rem; }
     }
   </style>
 </head>
-<body data-current-lang="en">
+<body>
   <header>
-    <div class="wrap topbar">
-      <a class="brand" href="./">Period Tracker: Cycle &amp; Mood</a>
-      <nav aria-label="Primary">
-        <a href="./privacy.html" aria-current="page">Privacy</a>
-        <a href="./terms.html">Terms</a>
-        <span class="lang-switch" aria-label="Language">
-          <button type="button" data-set-lang="en" aria-pressed="true">English</button>
-          <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
-        </span>
+    <div class="wrap">
+      <a class="brand" lang="en" data-page="index" href="./index.html">Period Tracker: Cycle &amp; Mood</a>
+      <nav>
+        <a href="./index.html" data-page="index">Support</a>
+        <a href="./privacy.html" data-page="privacy" aria-current="page">Privacy</a>
+        <a href="./terms.html" data-page="terms">Terms</a>
+        <select id="language" aria-label="Language" hidden><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="zh" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></select>
+        <noscript><a lang="en" href="#en">English</a> <a lang="es" href="#es">Español</a> <a lang="ru" href="#ru">Русский</a> <a lang="uk" href="#uk">Українська</a> <a lang="zh-Hans" href="#zh">简体中文</a> <a lang="zh-Hant" href="#zh-Hant">繁體中文</a></noscript>
       </nav>
     </div>
   </header>
   <main>
     <div class="wrap">
-      <article class="document">
-        <section data-lang="en">
+      <article>
+        <section id="en" data-lang="en" lang="en">
           <h1>Privacy Policy</h1>
-          <p class="meta">For Period Tracker: Cycle &amp; Mood. Last updated: 2026-07-20.</p>
+          <p class="meta">For Period Tracker: Cycle &amp; Mood. Last updated <span style="white-space: nowrap">December 12, 2026</span>.</p>
           <p>Oversea Startups provides Period Tracker: Cycle &amp; Mood. This Privacy Policy explains how information is handled when you use the app.</p>
 
           <h2>Information Processed On Your Device</h2>
           <ul><li>Cycle settings, period dates, daily signals, temperature, optional profile name, and notes are stored in an AES-GCM encrypted vault on your device. The encryption key is stored in the iOS Keychain.</li></ul>
-          <p>Period Tracker: Cycle &amp; Mood does not transmit this information to Oversea Startups. We do not operate an account system or developer backend and do not use analytics, advertising, attribution, or crash-reporting SDKs in version 1.0.</p>
+          <p>Period Tracker: Cycle &amp; Mood does not transmit this information to Oversea Startups. We do not operate an account system or developer backend and do not use third-party analytics, advertising, attribution, or crash-reporting SDKs.</p>
 
           <h2>How The App Uses Local Information</h2>
           <ul>
             <li>Calculate estimated cycle days, phases, period timing, and fertile-window timing.</li>
-            <li>Display your daily journal, calendar, and settings.</li>
-            <li>Create a password-protected encrypted backup, privacy-safe diagnostic summary, or cycle snapshot only when you request one.</li>
+            <li>Display your daily journal and calendar, and summarize recorded starts and check-ins on-device in version 1.1 and later.</li>
+            <li>Create a password-protected encrypted backup, diagnostic summary without journal values, or cycle snapshot only when you request one.</li>
           </ul>
 
+          <h2>Choosing to share</h2>
+          <p>The 1.1 review lets you preview a text summary. By default this contains the window length, number of check-in days and a note about missing entries. You can add a count of period starts, the latest interval or one selected signal. The summary excludes names, exact dates, notes and temperatures. A separate snapshot may include the estimated phase and cycle day. Diagnostic exports contain local feature counts and relative day offsets. Even an aggregate may be sensitive. The app sends no automatic report. If you share, the recipient or service you select handles a copy under its own policies.</p>
+          <p>Support, App Store review and educational links open external sites you choose to visit. No journal fields or identifiers are appended to these links. Those sites may receive ordinary web request information, such as an IP address.</p>
+
+          <h2>Optional local reminders</h2>
+          <p>With your permission, iOS schedules a one-time reminder based on your settings and last recorded period start. Its text does not contain your period dates or journal entries. The system may show the app name and icon. You can turn reminders off, skip a cycle or pause estimates. A restored journal requires you to set reminders again.</p>
+
+          <h2>Optional Highlights And Purchases</h2>
+          <p>In version 1.1 and later, you may choose to have Apple Intelligence select review highlights on a compatible iPhone. The app provides the on-device model with counts derived from your entries. It does not include note text, calendar dates, temperature readings or profile information in the request. This feature uses the device model and has no cloud fallback.</p>
+          <p>Apple handles product information, purchases and restore requests using the App Store. The app checks verified purchase access on your device. Your journal is not included in App Store requests and the developer does not operate a purchase verification server.</p>
+
           <h2>Backups And Operating-System Services</h2>
-          <p>The app's encrypted vault is excluded from automatic cloud backup. You may explicitly create a password-protected encrypted backup and choose a destination through the iOS share sheet. Oversea Startups does not receive that backup and cannot recover your password or journal. A destination you choose handles the encrypted file under its own privacy practices.</p>
+          <p>The app's encrypted vault is excluded from automatic cloud backup. You may explicitly create a password-protected encrypted backup and choose a destination in Files or the iOS share sheet. A temporary encrypted copy is removed when you leave the backup screen. A folder selected in Files may sync with its storage provider. Oversea Startups does not receive that backup and cannot recover your password or journal. A destination you choose handles the encrypted file under its own privacy practices.</p>
 
           <h2>Data Sharing</h2>
           <p>We do not sell, rent, collect, or share your period journal data because it is not transmitted to us. A user-initiated backup, diagnostic export, or cycle snapshot is controlled by you and the selected destination.</p>
@@ -180,26 +134,36 @@
 
           <h2>Contact</h2>
           <p>Email: <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
-
         </section>
-        <section data-lang="zh">
+        <section id="zh" data-lang="zh" lang="zh-Hans">
           <h1>隐私政策</h1>
-          <p class="meta">适用于 Period Tracker: Cycle &amp; Mood。最后更新：2026-07-20。</p>
+          <p class="meta">适用于 Period Tracker: Cycle &amp; Mood。更新于 <span style="white-space: nowrap">2026 年 12 月 12 日</span>。</p>
           <p>Oversea Startups 提供 Period Tracker: Cycle &amp; Mood。本隐私政策说明你使用应用时，相关信息如何被处理。</p>
 
           <h2>在设备上处理的信息</h2>
           <ul><li>周期设置、经期日期、每日信号、体温、可选昵称和备注保存在设备上的 AES-GCM 加密保险库中，加密密钥存放在 iOS 钥匙串。</li></ul>
-          <p>Period Tracker: Cycle &amp; Mood 不会把这些信息传输给 Oversea Startups。1.0 版本没有账号系统或开发者后端，也不使用分析、广告、归因或崩溃报告 SDK。</p>
+          <p>Period Tracker: Cycle &amp; Mood 不会把这些信息传输给 Oversea Startups。应用没有账号系统或开发者后端，也不使用第三方分析、广告、归因或崩溃报告 SDK。</p>
 
           <h2>应用如何使用本地信息</h2>
           <ul>
             <li>计算预估周期日、阶段、经期时间与易孕窗口。</li>
-            <li>显示你的每日记录、日历和设置。</li>
+            <li>显示每日记录和日历，并从 1.1 版开始在设备上汇总经期开始与日常记录。</li>
             <li>仅在你主动请求时创建密码保护的加密备份、不含健康值的诊断摘要或周期快照。</li>
           </ul>
 
+          <h2>由你选择的分享</h2>
+          <p>1.1 版的趋势回顾提供文字预览。默认摘要包括区间长度、记录天数和关于空白日期的说明。你可以加入经期开始次数、最近的开始日间隔或一种自选感受。摘要不含姓名、具体日期、备注和体温。单独分享的周期概览可包括估算阶段和周期日。诊断文件只有本地功能使用计数和相对天数。汇总信息也可能敏感，应用不会自动发送报告。你选择分享后，接收方或服务将按其规则处理副本。</p>
+          <p>帮助、商店评价和科普链接会打开你主动选择的外部网站。链接不附带日记字段或用户标识。这些网站可收到 IP 地址等普通网络请求信息。</p>
+
+          <h2>可选的本地提醒</h2>
+          <p>仅在你授权后，iOS 才会根据设置和最近记录的经期开始日安排单次提醒。提醒文字不包含经期日期和日记内容。系统可能显示应用名称和图标。你可以关闭提醒、跳过本周期或暂停估算。恢复备份后需要重新设置提醒。</p>
+
+          <h2>可选的回顾重点与购买</h2>
+          <p>从 1.1 版开始，你可以在兼容的 iPhone 上主动通过 Apple 智能挑选回顾重点。应用仅把从记录得出的统计摘要交给端侧模型。请求不包含备注原文、日历日期、体温读数或个人资料。该功能在设备上运行，没有云端回退。</p>
+          <p>商品信息、购买及恢复购买由 Apple App Store 处理。应用在设备上核验付费访问权限。App Store 请求不含你的日记内容，开发者没有购买验证服务器。</p>
+
           <h2>备份与操作系统服务</h2>
-          <p>应用的加密保险库不会进入自动云备份。你可以主动创建密码保护的加密备份，并通过 iOS 分享面板自行选择保存位置。Oversea Startups 不会收到该备份，也无法恢复你的密码或日记。你选择的目标应用会依据其自身隐私规则处理加密文件。</p>
+          <p>应用的加密保险库不会进入自动云备份。你可以主动创建密码保护的加密备份，并在“文件”或 iOS 分享面板中自行选择目标。离开备份页面时清理临时加密副本。在“文件”中选择的文件夹可能由对应存储服务进行同步。Oversea Startups 不会收到该备份，也无法恢复你的密码或日记。你选择的目标应用会依据其自身隐私规则处理加密文件。</p>
 
           <h2>数据共享</h2>
           <p>由于经期日记数据不会传输给我们，我们不会出售、出租、收集或共享这些数据。用户主动发起的加密备份、诊断导出或周期快照由用户及所选接收方控制。</p>
@@ -208,7 +172,7 @@
           <p>本地信息会保留在设备上，直到你在应用内抹掉本地数据、卸载应用或抹掉设备。应用内抹掉操作会删除本地加密密钥和日记。已另行导出的加密备份会保留在你选择的位置，直到你在那里删除。</p>
 
           <h2>你的选择和权利</h2>
-          <p>你可以在应用内查看数据、创建密码保护的加密备份、导出不含健康值的诊断摘要，或在“你”页面抹掉本地数据。由于 Oversea Startups 没有服务器副本，我们无法读取或删除仅存于你设备上的数据。如有隐私问题，请联系我们。</p>
+          <p>你可以在应用内查看数据、创建密码保护的加密备份、导出不含健康值的诊断摘要，或在“我的”页面抹掉本地数据。由于 Oversea Startups 没有服务器副本，我们无法读取或删除仅存于你设备上的数据。如有隐私问题，请联系我们。</p>
 
           <h2>儿童</h2>
           <p>Period Tracker: Cycle &amp; Mood 面向成年人，不面向 13 岁以下儿童。我们不会故意收集儿童的个人信息。</p>
@@ -221,33 +185,248 @@
 
           <h2>联系我们</h2>
           <p>邮箱：<a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+        </section>
+        <section id="es" data-lang="es" lang="es">
+          <h1>Aviso de privacidad</h1>
+          <p class="meta">Para Period Tracker: Cycle &amp; Mood. Última actualización el <span style="white-space: nowrap">12 de diciembre de 2026</span>.</p>
+          <p>Oversea Startups ofrece Period Tracker: Cycle &amp; Mood. Este aviso explica cómo se maneja la información cuando usas la app.</p>
 
+          <h2>Información tratada en tu dispositivo</h2>
+          <ul><li>Los ajustes del ciclo, las fechas del periodo, los registros diarios, la temperatura, el nombre opcional y las notas se guardan en tu dispositivo en un archivo cifrado con AES-GCM. La clave se guarda en el llavero de iOS.</li></ul>
+          <p>Period Tracker: Cycle &amp; Mood no envía estos datos a Oversea Startups. No tenemos un sistema de cuentas ni un servidor propio para la app. No usamos kits de terceros para análisis, publicidad, atribución ni informes de fallos.</p>
+
+          <h2>Cómo usa la app la información local</h2>
+          <ul>
+            <li>Estima los días y las fases de tu ciclo, las fechas del periodo y los días fértiles.</li>
+            <li>Muestra el diario y el calendario. A partir de la versión 1.1, resume en el dispositivo los inicios del periodo y los registros diarios.</li>
+            <li>Solo si lo pides, crea una copia cifrada con contraseña, un resumen de diagnóstico sin los datos del diario o un resumen del ciclo.</li>
+          </ul>
+
+          <h2>Cuando decides compartir</h2>
+          <p>En la versión 1.1 puedes revisar un resumen de texto antes de compartirlo. De forma predeterminada incluye la duración del intervalo consultado, el número de días con registros y una aclaración sobre los días sin datos. Puedes añadir el número de inicios del periodo, el último intervalo entre inicios o una señal que elijas. El texto excluye nombres, fechas exactas, notas y temperaturas. El resumen del ciclo que se comparte por separado puede incluir la fase y el día estimados. El archivo de diagnóstico contiene recuentos de uso de las funciones y días relativos. Incluso estos totales pueden ser sensibles. La app no envía informes automáticamente. Si compartes algo, la persona o el servicio que elijas manejará una copia según sus propias políticas.</p>
+          <p>Los enlaces de ayuda, de reseñas de App Store y de lectura abren sitios externos que tú decides visitar. No añadimos campos del diario ni identificadores a esos enlaces. Los sitios pueden recibir datos habituales de una solicitud web, como tu dirección IP.</p>
+
+          <h2>Recordatorios locales opcionales</h2>
+          <p>Con tu permiso, iOS programa un aviso único según tus ajustes y el último inicio registrado. El mensaje no incluye fechas del periodo ni entradas del diario. El sistema puede mostrar el nombre y el ícono de la app. Puedes desactivar los recordatorios, omitir un ciclo o pausar las estimaciones. Después de restaurar el diario, debes volver a configurar los recordatorios.</p>
+
+          <h2>Datos destacados y compras opcionales</h2>
+          <p>A partir de la versión 1.1, en un iPhone compatible puedes pedirle a Apple Intelligence que elija los datos destacados del resumen. El modelo del dispositivo solo recibe recuentos calculados a partir de tus registros. La solicitud excluye el contenido de las notas, fechas del calendario, temperaturas y datos del perfil. Esta función usa el modelo del dispositivo y no recurre a la nube.</p>
+          <p>Apple gestiona los productos, las compras y su restauración mediante App Store. La app comprueba en tu dispositivo los derechos de acceso verificados. Las solicitudes a App Store no incluyen tu diario. El desarrollador no tiene un servidor de verificación de compras.</p>
+
+          <h2>Copias de seguridad y servicios del sistema</h2>
+          <p>El archivo cifrado de la app queda excluido de las copias automáticas en la nube. Puedes crear una copia cifrada con contraseña y elegir un destino en Archivos o en el menú para compartir de iOS. La copia cifrada temporal se elimina al salir de la pantalla de respaldo. La carpeta que elijas en Archivos puede sincronizarse con un proveedor de almacenamiento. Oversea Startups no recibe esa copia ni puede recuperar tu contraseña o diario. El destino que elijas tratará el archivo de acuerdo con sus propias prácticas de privacidad.</p>
+
+          <h2>Intercambio de datos</h2>
+          <p>Como no recibimos los datos de tu diario, no los vendemos, alquilamos, recopilamos ni compartimos. Tú y el destino que elijas controlan las copias, los archivos de diagnóstico y los resúmenes que decidas exportar.</p>
+
+          <h2>Conservación</h2>
+          <p>Los datos locales permanecen en tu dispositivo hasta que los borres en la app, desinstales la app o borres el dispositivo. La opción de borrar de la app elimina la clave de cifrado local y el diario. Las copias cifradas que hayas exportado permanecen donde las guardaste hasta que las elimines allí.</p>
+
+          <h2>Tus opciones y derechos</h2>
+          <p>Puedes consultar tus datos, crear una copia cifrada con contraseña, exportar un resumen de diagnóstico sin valores de salud o borrar los datos locales desde la pestaña Tú. Como Oversea Startups no tiene una copia en un servidor, no podemos recuperar ni borrar información guardada solo en tu dispositivo. Contáctanos si tienes preguntas de privacidad.</p>
+
+          <h2>Menores de edad</h2>
+          <p>Period Tracker: Cycle &amp; Mood está pensada para personas adultas y no se dirige a menores de 13 años. No recopilamos a sabiendas datos personales de menores.</p>
+
+          <h2>Uso internacional</h2>
+          <p>Oversea Startups no recibe los datos de tu diario local ni los transfiere a otros países. El destino que elijas para tu copia cifrada o para compartir contenido puede manejar su copia según sus propias condiciones.</p>
+
+          <h2>Cambios</h2>
+          <p>Podemos actualizar este aviso. Publicaremos la versión actualizada en esta página con una nueva fecha de actualización.</p>
+
+          <h2>Contacto</h2>
+          <p>Escríbenos a <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+        </section>
+        <section id="ru" data-lang="ru" lang="ru">
+          <h1>Политика конфиденциальности</h1>
+          <p class="meta">Для Period Tracker: Cycle &amp; Mood. Последнее обновление — <span style="white-space: nowrap">12 декабря 2026 г.</span></p>
+          <p>Приложение Period Tracker: Cycle &amp; Mood предоставлено компанией Oversea Startups. Здесь описано, как обрабатываются сведения при использовании приложения.</p>
+
+          <h2>Что обрабатывается на устройстве</h2>
+          <ul><li>Настройки цикла, даты менструаций, ежедневные отметки, температура, имя в профиле, если оно указано, и заметки хранятся на устройстве в хранилище с шифрованием AES-GCM. Ключ шифрования хранится в Связке ключей iOS.</li></ul>
+          <p>Приложение не передаёт эти сведения компании Oversea Startups. У нас нет системы учётных записей и собственного сервера приложения. Мы не используем сторонние SDK для аналитики, рекламы, атрибуции или отчётов о сбоях.</p>
+
+          <h2>Для чего приложению нужны местные данные</h2>
+          <ul>
+            <li>Рассчитывать примерные дни и фазы цикла, даты менструаций и периоды фертильности.</li>
+            <li>Показывать дневник и календарь. Начиная с версии 1.1, составлять на устройстве сводки по отмеченным началам менструаций и записям за день.</li>
+            <li>Только по вашему запросу создавать зашифрованную резервную копию с паролем, диагностическую сводку без значений из дневника или краткую сводку цикла.</li>
+          </ul>
+
+          <h2>Если вы решили поделиться</h2>
+          <p>В версии 1.1 перед отправкой можно просмотреть текст сводки. По умолчанию указаны длительность выбранного периода, число дней с записями и пояснение о пропусках. Можно добавить число отметок начала менструации, последний интервал между началами или один выбранный признак. В текст не входят имя, точные даты, заметки или температура. Отдельная сводка цикла может содержать расчётную фазу и день цикла. Диагностический файл содержит счётчики использования функций и относительные номера дней. Даже суммарные показатели могут быть конфиденциальными. Автоматические отчёты не отправляются. Если вы делитесь данными, выбранный получатель или сервис распоряжается копией по своим правилам.</p>
+          <p>По вашему выбору ссылки на поддержку, отзывы в App Store и познавательные материалы открывают сторонние сайты. К ссылкам не добавляются поля дневника или идентификаторы. Сайты могут получать обычные сведения веб-запроса, например IP-адрес.</p>
+
+          <h2>Местные напоминания по желанию</h2>
+          <p>С вашего разрешения iOS планирует одно напоминание на основе ваших настроек и последней отметки начала менструации. Текст не содержит дат менструации или записей дневника. Система может показать название и значок приложения. Можно отключить напоминания, пропустить один цикл или приостановить расчёты. После восстановления дневника напоминания нужно настроить снова.</p>
+
+          <h2>Выбор главного и покупки по желанию</h2>
+          <p>Начиная с версии 1.1 на совместимом iPhone можно поручить Apple Intelligence выбрать основные наблюдения для обзора. Модель на устройстве получает подсчитанные по записям значения. В запрос не входят тексты заметок, календарные даты, показания температуры и сведения профиля. Функция не переключается на облачную обработку.</p>
+          <p>Apple обрабатывает информацию о товарах, покупки и запросы на их восстановление через App Store. Приложение проверяет подтверждённые права доступа на вашем устройстве. Дневник не включён в запросы к App Store. У разработчика нет сервера проверки покупок.</p>
+
+          <h2>Резервные копии и службы системы</h2>
+          <p>Зашифрованное хранилище приложения исключено из автоматического копирования в облако. Вы можете создать зашифрованную резервную копию с паролем и выбрать место в приложении «Файлы» или меню «Поделиться» в iOS. Временная зашифрованная копия удаляется при выходе с экрана резервного копирования. Выбранная папка может синхронизироваться с сервисом хранения. Oversea Startups не получает копию и не может восстановить пароль или дневник. Выбранный сервис обрабатывает зашифрованный файл по своим правилам конфиденциальности.</p>
+
+          <h2>Передача сведений</h2>
+          <p>Мы не получаем данные дневника, не продаём и не сдаём их в аренду, не собираем и не передаём другим лицам. Копиями, диагностическими файлами и сводками, которые вы экспортируете, распоряжаетесь вы и выбранный получатель.</p>
+
+          <h2>Срок хранения</h2>
+          <p>Данные остаются на устройстве, пока вы не сотрёте их в приложении, не удалите приложение или не сотрёте содержимое устройства. При стирании данных в приложении удаляются местный ключ шифрования и дневник. Экспортированные резервные копии сохраняются в выбранных местах, пока вы не удалите их отдельно.</p>
+
+          <h2>Ваш выбор и права</h2>
+          <p>Можно просматривать записи, создавать зашифрованные копии с паролем, экспортировать диагностическую сводку без показателей здоровья и стирать местные данные на вкладке «Вы». У Oversea Startups нет серверной копии. Мы не можем получить или удалить данные, которые находятся только на вашем устройстве. Если есть вопросы о конфиденциальности, напишите нам.</p>
+
+          <h2>Дети</h2>
+          <p>Period Tracker: Cycle &amp; Mood предназначено для взрослых и не ориентировано на детей младше 13 лет. Мы сознательно не собираем персональные данные детей.</p>
+
+          <h2>Пользователи из других стран</h2>
+          <p>Oversea Startups не получает данные дневника с устройства и не передаёт их за границу. Получатель резервной копии или сведений, которыми вы решили поделиться, может обрабатывать их по собственным условиям.</p>
+
+          <h2>Изменения</h2>
+          <p>Мы можем обновлять эту политику. Новая версия будет опубликована на этой странице с новой датой обновления.</p>
+
+          <h2>Контакты</h2>
+          <p>Напишите нам на <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+        </section>
+        <section id="uk" data-lang="uk" lang="uk">
+          <h1>Політика конфіденційності</h1>
+          <p class="meta">Для Period Tracker: Cycle &amp; Mood. Оновлено <span style="white-space: nowrap">12 грудня 2026 року</span>.</p>
+          <p>Компанія Oversea Startups надає застосунок Period Tracker: Cycle &amp; Mood. У цій політиці пояснено, як обробляються відомості, коли ви ним користуєтеся.</p>
+
+          <h2>Відомості, що обробляються на пристрої</h2>
+          <ul><li>Налаштування циклу, дати менструацій, щоденні позначки, температура, необов’язкове ім’я профілю та нотатки зберігаються на пристрої у сховищі із шифруванням AES-GCM. Ключ шифрування зберігається у В’язці ключів iOS.</li></ul>
+          <p>Застосунок не передає ці відомості компанії Oversea Startups. У нас немає системи облікових записів чи власного сервера застосунку. Ми не використовуємо сторонніх SDK для аналітики, реклами, атрибуції або звітів про збої.</p>
+
+          <h2>Як застосунок використовує локальні дані</h2>
+          <ul>
+            <li>Розраховує орієнтовні дні та фази циклу, дати менструацій і фертильний період.</li>
+            <li>Показує щоденник і календар. Починаючи з версії 1.1, узагальнює на пристрої позначені початки менструацій і щоденні записи.</li>
+            <li>Лише на ваше прохання створює зашифровану резервну копію з паролем, діагностичний звіт без значень зі щоденника чи короткий огляд циклу.</li>
+          </ul>
+
+          <h2>Якщо ви вирішили поділитися</h2>
+          <p>У версії 1.1 можна переглянути текст підсумку перед надсиланням. Типово він містить тривалість обраного періоду, кількість днів із записами й пояснення щодо пропусків. Можна додати кількість початків менструацій, останній інтервал між ними чи одну вибрану ознаку. У тексті немає імен, точних дат, нотаток і показників температури. Окремий огляд циклу може містити орієнтовну фазу та день циклу. Діагностичний файл містить лічильники використання функцій та відносні номери днів. Навіть узагальнені дані можуть бути чутливими. Застосунок не надсилає звітів автоматично. Якщо ви ділитеся даними, одержувач або сервіс обробляє копію за власними правилами.</p>
+          <p>Посилання на підтримку, відгуки в App Store і навчальні матеріали відкривають сторонні сайти за вашим вибором. До посилань не додаються поля щоденника чи ідентифікатори. Сайти можуть отримати типові відомості вебзапиту, зокрема IP-адресу.</p>
+
+          <h2>Локальні нагадування за бажанням</h2>
+          <p>З вашого дозволу iOS планує одноразове нагадування за вашими налаштуваннями та останнім записаним початком менструації. У тексті немає дат менструацій чи записів щоденника. Система може показати назву й іконку застосунку. Можна вимкнути нагадування, пропустити цикл або призупинити розрахунки. Після відновлення щоденника нагадування слід налаштувати знову.</p>
+
+          <h2>Основні спостереження та покупки за бажанням</h2>
+          <p>Починаючи з версії 1.1, на сумісному iPhone ви можете попросити Apple Intelligence вибрати основні спостереження для огляду. Модель на пристрої отримує підрахунки на основі записів. Запит не містить тексту нотаток, календарних дат, температури чи даних профілю. Функція працює з моделлю на пристрої та не переходить на хмарну обробку.</p>
+          <p>Apple опрацьовує відомості про продукти, покупки та запити на їх відновлення через App Store. Застосунок перевіряє підтверджені права доступу на пристрої. Запити до App Store не містять щоденника. Розробник не має сервера для перевірки покупок.</p>
+
+          <h2>Резервні копії та системні служби</h2>
+          <p>Зашифроване сховище застосунку виключено з автоматичного резервного копіювання в хмару. Ви можете створити зашифровану резервну копію з паролем і вибрати місце в програмі «Файли» чи в меню поширення iOS. Коли ви виходите з екрана резервного копіювання, тимчасова зашифрована копія видаляється. Вибрана папка може синхронізуватися зі службою зберігання даних. Oversea Startups не одержує копію й не може відновити пароль або щоденник. Вибраний сервіс обробляє зашифрований файл за власними правилами конфіденційності.</p>
+
+          <h2>Передавання даних</h2>
+          <p>Ми не отримуємо даних щоденника, не продаємо, не здаємо в оренду, не збираємо й не передаємо їх. Ви та вибраний отримувач контролюєте копії, діагностичні файли й огляди циклу, які ви вирішили експортувати.</p>
+
+          <h2>Зберігання даних</h2>
+          <p>Локальні дані зберігаються на пристрої, доки ви не зітрете їх у застосунку, не видалите застосунок або не зітрете вміст пристрою. Під час стирання в застосунку видаляються локальний ключ шифрування та щоденник. Експортовані зашифровані копії залишаються там, де ви їх зберегли, доки ви їх окремо не видалите.</p>
+
+          <h2>Ваші можливості та права</h2>
+          <p>Можна переглядати записи, створювати зашифровану копію з паролем, експортувати діагностичний звіт без показників здоров’я або стерти локальні дані на вкладці «Ви». Oversea Startups не має серверної копії, тому ми не можемо отримати чи видалити дані, які є тільки на вашому пристрої. З питаннями про конфіденційність звертайтеся до нас.</p>
+
+          <h2>Діти</h2>
+          <p>Застосунок призначений для дорослих і не орієнтований на дітей до 13 років. Ми свідомо не збираємо персональних даних дітей.</p>
+
+          <h2>Користувачі з інших країн</h2>
+          <p>Oversea Startups не отримує даних локального щоденника й не передає їх за кордон. Вибраний вами одержувач резервної копії або відомостей, якими ви поділились, може обробляти свою копію на власних умовах.</p>
+
+          <h2>Зміни</h2>
+          <p>Ми можемо оновлювати цю політику. Нову версію з оновленою датою буде опубліковано на цій сторінці.</p>
+
+          <h2>Контакти</h2>
+          <p>Напишіть нам на <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+        </section>
+        <section id="zh-Hant" data-lang="zh-Hant" lang="zh-Hant">
+          <h1>隱私權政策</h1>
+          <p class="meta">適用於 Period Tracker: Cycle &amp; Mood。更新於 <span style="white-space: nowrap">2026 年 12 月 12 日</span>。</p>
+          <p>Oversea Startups 提供 Period Tracker: Cycle &amp; Mood。本政策說明你使用 App 時，相關資訊會如何處理。</p>
+
+          <h2>在裝置上處理的資訊</h2>
+          <ul><li>週期設定、經期日期、每日記錄、體溫、選填的暱稱和備註都存放在裝置上的 AES-GCM 加密保險庫，金鑰則存放在 iOS 鑰匙圈。</li></ul>
+          <p>App 不會將這些資料傳送給 Oversea Startups。我們沒有帳號系統或開發者後端，也未使用第三方分析、廣告、歸因或當機報告 SDK。</p>
+
+          <h2>App 如何使用本機資料</h2>
+          <ul>
+            <li>估算週期天數、所處階段、經期和易孕期。</li>
+            <li>顯示每日記錄與日曆。自 1.1 版起，也會在裝置上彙整經期開始記錄和每日記錄。</li>
+            <li>只有在你要求時，才會建立受密碼保護的加密備份、不含日記內容的診斷摘要或週期概覽。</li>
+          </ul>
+
+          <h2>選擇分享</h2>
+          <p>1.1 版的趨勢回顧可讓你先預覽文字摘要。預設只包含回顧範圍的長度、有記錄的天數，以及關於缺漏記錄的說明。你可以加入經期開始次數、最近一次開始間隔或一項自選感受。文字摘要不含姓名、具體日期、備註和體溫。另一項週期概覽功能可能包含估算的階段和週期天數。匯出的診斷資料含功能使用次數和相對天數。即使是彙整的數字也可能屬於敏感資訊。App 不會自動傳送報告。你決定分享後，所選的接收者或服務會依各自的政策處理副本。</p>
+          <p>你選擇開啟的支援、App Store 評論和衛教連結會前往外部網站。連結不會附加日記欄位或識別碼。這些網站可能收到一般網頁請求資訊，例如 IP 位址。</p>
+
+          <h2>自選的本機提醒</h2>
+          <p>經你允許後，iOS 會依照設定和上次記錄的經期開始日安排一次提醒。提醒文字不含經期日期或日記內容，系統可能顯示 App 名稱及圖示。你可以關閉提醒、略過一次週期或暫停估算。還原日記後需重新設定提醒。</p>
+
+          <h2>自選的回顧重點與購買項目</h2>
+          <p>自 1.1 版起，在支援的 iPhone 上，你可以選擇讓 Apple Intelligence 挑選回顧重點。App 僅提供裝置端模型根據記錄算出的統計數字，請求不含備註內容、日曆日期、體溫或個人檔案。這項功能使用裝置端模型，不會改用雲端處理。</p>
+          <p>Apple 透過 App Store 處理商品資訊、購買和恢復購買的請求。App 在你的裝置上確認經驗證的使用權限。傳至 App Store 的請求不含日記資料。開發者沒有購買驗證伺服器。</p>
+
+          <h2>備份和系統服務</h2>
+          <p>App 的加密保險庫已排除在自動雲端備份之外。你可以主動建立受密碼保護的加密備份，再於「檔案」或 iOS 分享選單選擇目的地。離開備份畫面時，暫存的加密副本會移除。「檔案」中選取的資料夾可能會與儲存空間供應商同步。Oversea Startups 不會收到備份，也無法復原你的密碼或日記。你選擇的服務會依自己的隱私權政策處理加密檔案。</p>
+
+          <h2>資料分享</h2>
+          <p>我們不會收到經期日記，因此不會出售、出租、收集或分享你的日記資料。你主動建立的備份、匯出的診斷檔或週期概覽，由你和指定的接收方掌控。</p>
+
+          <h2>資料保留</h2>
+          <p>資料會留在裝置上，直到你在 App 中清除本機資料、刪除 App 或清除裝置。App 內的清除功能會刪除本機加密金鑰與日記。另行匯出的加密備份會保留在原儲存位置，直到你自行刪除。</p>
+
+          <h2>你的選擇與權利</h2>
+          <p>你可以在 App 中查看資料、建立受密碼保護的加密備份、匯出不含健康數值的診斷摘要，或前往「我的」清除本機資料。Oversea Startups 沒有伺服器副本，因此無法擷取或刪除僅存於你裝置上的資料。若有隱私權問題，歡迎與我們聯絡。</p>
+
+          <h2>兒童</h2>
+          <p>本 App 供成年人使用，並非以未滿 13 歲的兒童為對象。我們不會在知情的情況下收集兒童的個人資訊。</p>
+
+          <h2>國際使用者</h2>
+          <p>Oversea Startups 不會接收你的本機日記，也不會跨境傳送日記資料。你為加密備份或主動分享選擇的服務，可能依自己的條款處理副本。</p>
+
+          <h2>政策變更</h2>
+          <p>我們可能不定期更新本政策。新版會在本頁公布並註明新的更新日期。</p>
+
+          <h2>聯絡我們</h2>
+          <p>請來信 <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
         </section>
       </article>
     </div>
   </main>
-  <footer>
-    <div class="wrap">Last updated: 2026-07-20</div>
+  <footer lang="en">
+    <div class="wrap">Oversea Startups · Period Tracker: Cycle &amp; Mood</div>
   </footer>
   <script>
     (function () {
-      var params = new URLSearchParams(window.location.search);
-      var initial = params.get("lang") || localStorage.getItem("legal-pages-lang") || "en";
-      function setLang(lang) {
-        if (lang !== "zh") lang = "en";
-        document.body.setAttribute("data-current-lang", lang);
-        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        localStorage.setItem("legal-pages-lang", lang);
-        document.querySelectorAll("[data-set-lang]").forEach(function (button) {
-          button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
+      var labels = {
+        en:["Support","Privacy","Terms","Language"],
+        es:["Ayuda","Privacidad","Condiciones","Idioma"],
+        ru:["Помощь","Конфиденциальность","Условия","Язык"],
+        uk:["Довідка","Конфіденційність","Умови","Мова"],
+        zh:["帮助","隐私政策","服务条款","语言"],
+        "zh-Hant":["使用說明","隱私權政策","服務條款","語言"]
+      };
+      var languages = document.getElementById("language");
+      var requested = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+      function display(locale) {
+        var key = locale.split("-")[0].toLowerCase();
+        if (key === "zh" && /^zh-(Hant|TW|HK|MO)/i.test(locale)) key = "zh-Hant";
+        if (!Object.prototype.hasOwnProperty.call(labels, key)) key = "en";
+        var visible = document.getElementById(key) || document.getElementById(key === "zh-Hant" ? "zh" : "en");
+        var names = labels[visible.id];
+        document.querySelectorAll("main section").forEach(function (s) { s.hidden = s !== visible; });
+        document.documentElement.lang = visible.lang;
+        document.title = visible.querySelector("h1").textContent + " · Period Tracker";
+        document.querySelectorAll("nav a").forEach(function (a, i) { a.textContent = names[i]; });
+        document.querySelectorAll("a[data-page]").forEach(function (a) {
+          a.href = "./" + a.getAttribute("data-page") + ".html?lang=" + encodeURIComponent(key);
         });
+        languages.value = visible.id;
+        languages.setAttribute("aria-label", names[3]);
+        languages.hidden = false;
       }
-      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
-        button.addEventListener("click", function () {
-          setLang(button.getAttribute("data-set-lang"));
-        });
-      });
-      setLang(initial);
+      languages.addEventListener("change", function () { display(languages.value); });
+      display(requested);
     })();
   </script>
 </body>

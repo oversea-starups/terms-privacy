@@ -5,155 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terms of Service | Period Tracker: Cycle &amp; Mood</title>
   <meta name="description" content="Terms of Service for Period Tracker: Cycle &amp; Mood">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <style>
     :root {
-      color-scheme: light;
-      --bg: #f7f7f4;
-      --text: #202124;
-      --muted: #626760;
-      --line: #d9ddd2;
-      --panel: #ffffff;
-      --accent: #0f766e;
+      color-scheme: light dark;
+      --paper:#fffaf6; --wash:#fcebe5; --text:#392532; --muted:#705565;
+      --accent:#92244e; --rule:#e6cdd2; --ink:#612140;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    @media (prefers-color-scheme: dark) {
+      :root { --paper:#211820; --wash:#352331; --text:#fff3ed; --muted:#e4c8cf;
+              --accent:#ffabc9; --rule:#624755; --ink:#ffcadb; }
     }
-    header {
-      border-bottom: 1px solid var(--line);
-      background: var(--panel);
+    * { box-sizing:border-box; }
+    html { font: 100%/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin:0; color:var(--text); background:var(--paper); overflow-wrap:anywhere; }
+    .wrap { width:min(100% - 2.25rem, 46rem); margin:auto; }
+    header { background:linear-gradient(var(--wash),var(--paper)); padding:1.25rem 0 0; }
+    .brand { display:inline-flex; align-items:center; gap:.625rem; min-height:2.75rem;
+             font-weight:700; color:var(--ink); text-decoration:none; }
+    .brand::before {
+      content:""; flex:none; width:1.55rem; height:1.55rem; border-radius:50%;
+      box-shadow:inset .48rem -.15rem 0 var(--accent);
+      background:radial-gradient(circle at 72% 42%, var(--accent) 9%, transparent 11%);
+      transform:rotate(-18deg);
     }
-    .wrap {
-      width: min(920px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 0;
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    a:hover { text-decoration: underline; }
-    .brand {
-      color: var(--text);
-      font-weight: 750;
-    }
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--panel);
-    }
-    .lang-switch button {
-      border: 0;
-      border-right: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font: inherit;
-      padding: 7px 11px;
-    }
-    .lang-switch button:last-child { border-right: 0; }
-    .lang-switch button[aria-pressed="true"] {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    main {
-      padding: 44px 0 64px;
-    }
-    .document {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: clamp(22px, 4vw, 44px);
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-    h2 {
-      margin: 34px 0 10px;
-      font-size: 1.28rem;
-      line-height: 1.25;
-      letter-spacing: 0;
-    }
-    h3 {
-      margin: 24px 0 8px;
-      font-size: 1.05rem;
-      letter-spacing: 0;
-    }
-    p { margin: 0 0 14px; }
-    ul { margin: 0 0 18px 1.2rem; padding: 0; }
-    li { margin: 6px 0; }
-    .meta {
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-    .notice {
-      border-left: 4px solid var(--accent);
-      background: #eef7f4;
-      padding: 14px 16px;
-      margin: 22px 0;
-    }
-    [data-lang] { display: none; }
-    [data-current-lang="en"] [data-lang="en"],
-    [data-current-lang="zh"] [data-lang="zh"] { display: block; }
-    footer {
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      padding: 24px 0;
-      background: var(--panel);
+    a { color:var(--accent); text-underline-offset:.2em; text-decoration-thickness:1px; }
+    a:focus-visible,select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    nav { display:flex; flex-wrap:wrap; gap:.25rem 1.2rem; padding:.9rem 0;
+          border-bottom:1px solid var(--rule); align-items:center; font-weight:550; }
+    nav a { display:flex; align-items:center; min-height:2.75rem; text-decoration:none; }
+    a:hover,nav [aria-current] { text-decoration:underline; }
+    select { max-width:100%; font:inherit; font-size:1rem; margin-inline-start:auto;
+             min-height:2.75rem; color:var(--ink); border-radius:.75rem;
+             appearance:none; -webkit-appearance:none; border:1px solid var(--muted);
+             padding:.45rem 2.25rem .45rem .8rem;
+             background:linear-gradient(45deg,transparent 48%,var(--accent) 50%) right 1.1rem top 53%/.36rem .36rem no-repeat,
+                        linear-gradient(135deg,var(--accent) 48%,transparent 50%) right .75rem top 53%/.36rem .36rem no-repeat,
+                        var(--paper); }
+    section { padding:2.2rem 0 3.2rem; }
+    h1,h2,h3 { margin:0; line-height:1.27; color:var(--ink); text-wrap:pretty; }
+    h1 { font-size:clamp(1.9rem,5vw,2.65rem); margin:0 0 1rem; }
+    h2 { font-size:1.28rem; margin:2.2rem 0 .6rem; }
+    h3 { font-size:1.1rem; margin:1.7rem 0 .5rem; }
+    p,ul { margin:0 0 .9rem; }
+    ul { padding-inline-start:1.35rem; }
+    li { margin:.35rem 0; }
+    .meta,footer { color:var(--muted); }
+    .notice { background:var(--wash); border-inline-start:3px solid var(--accent);
+              border-radius:0 .9rem .9rem 0; padding:1rem; margin:1.25rem 0; }
+    .notice p:last-child { margin:0; }
+    .notice a { display:inline-flex; align-items:center; min-height:2.75rem; max-width:100%; }
+    footer { border-top:1px solid var(--rule); padding:1.2rem 0 2rem; }
+    @media (max-width:32rem) {
+      .wrap { width:calc(100% - 2rem); }
+      header { padding-top:.65rem; }
+      nav { gap:.2rem .9rem; padding:.45rem 0 .8rem; }
+      select { margin-inline-start:0; }
+      section { padding:1.6rem 0 2.5rem; }
+      h2 { margin-top:1.7rem; }
     }
   </style>
 </head>
-<body data-current-lang="en">
+<body>
   <header>
-    <div class="wrap topbar">
-      <a class="brand" href="./">Period Tracker: Cycle &amp; Mood</a>
-      <nav aria-label="Primary">
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html" aria-current="page">Terms</a>
-        <span class="lang-switch" aria-label="Language">
-          <button type="button" data-set-lang="en" aria-pressed="true">English</button>
-          <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
-        </span>
+    <div class="wrap">
+      <a class="brand" lang="en" data-page="index" href="./index.html">Period Tracker: Cycle &amp; Mood</a>
+      <nav>
+        <a href="./index.html" data-page="index">Support</a>
+        <a href="./privacy.html" data-page="privacy">Privacy</a>
+        <a href="./terms.html" data-page="terms" aria-current="page">Terms</a>
+        <select id="language" aria-label="Language" hidden><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="zh" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></select>
+        <noscript><a lang="en" href="#en">English</a> <a lang="es" href="#es">Español</a> <a lang="ru" href="#ru">Русский</a> <a lang="uk" href="#uk">Українська</a> <a lang="zh-Hans" href="#zh">简体中文</a> <a lang="zh-Hant" href="#zh-Hant">繁體中文</a></noscript>
       </nav>
     </div>
   </header>
   <main>
     <div class="wrap">
-      <article class="document">
-        <section data-lang="en">
+      <article>
+        <section id="en" data-lang="en" lang="en">
           <h1>Terms of Service</h1>
-          <p class="meta">For Period Tracker: Cycle &amp; Mood. Last updated: 2026-07-20.</p>
+          <p class="meta">For Period Tracker: Cycle &amp; Mood. Last updated <span style="white-space: nowrap">December 12, 2026</span>.</p>
           <p>These Terms of Service govern your access to and use of Period Tracker: Cycle &amp; Mood, provided by Oversea Startups. By using the service, you agree to these terms.</p>
 
           <h2>Use Of The Service</h2>
           <p>You agree to use Period Tracker: Cycle &amp; Mood only for lawful purposes and in accordance with these terms, applicable laws, and platform rules.</p>
 
           <h2>Accounts</h2>
-          <p>Period Tracker: Cycle &amp; Mood version 1.0 does not provide accounts. App settings and journal entries are stored locally on your device.</p>
+          <p>Period Tracker: Cycle &amp; Mood does not require a developer account. App settings and journal entries are stored locally on your device.</p>
 
-          <h2>Purchases And Subscriptions</h2>
-          <p>Period Tracker: Cycle &amp; Mood version 1.0 does not offer purchases or subscriptions.</p>
+          <h2>Optional One-Time Purchase</h2>
+          <p>From version 1.1, where available, Extended History unlocks a rolling 365-day review and monthly totals with one App Store purchase. There is no recurring subscription. The app displays the local price before purchase. Original records, the calendar, reminders, check-ins, 90-day review and encrypted backup and restore tools remain free. Restore access from Your Patterns using the same Apple Account. Purchase and refund requests follow Apple's App Store terms. Restoring a purchase restores access to the feature. Journal entries are recovered separately from a backup you created.</p>
 
           <h2>Your Local Data</h2>
           <p>You retain responsibility for information you enter, back up, export, or share. Period Tracker: Cycle &amp; Mood does not upload journal entries to Oversea Startups. You should create and safely store a password-protected encrypted backup before erasing the app, uninstalling it, or replacing your device. We cannot recover a forgotten backup password.</p>
@@ -181,21 +123,20 @@
 
           <h2>Contact</h2>
           <p>Email: <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
-
         </section>
-        <section data-lang="zh">
+        <section id="zh" data-lang="zh" lang="zh-Hans">
           <h1>服务条款</h1>
-          <p class="meta">适用于 Period Tracker: Cycle &amp; Mood。最后更新：2026-07-20。</p>
+          <p class="meta">适用于 Period Tracker: Cycle &amp; Mood。更新于 <span style="white-space: nowrap">2026 年 12 月 12 日</span>。</p>
           <p>本服务条款适用于你访问和使用由 Oversea Startups 提供的 Period Tracker: Cycle &amp; Mood。使用本服务即表示你同意本条款。</p>
 
           <h2>服务使用</h2>
           <p>你同意仅为合法目的，并遵守本条款、适用法律和平台规则来使用 Period Tracker: Cycle &amp; Mood。</p>
 
           <h2>账号</h2>
-          <p>Period Tracker: Cycle &amp; Mood 1.0 版本不提供账号功能。应用设置和日记条目保存在你的设备本地。</p>
+          <p>Period Tracker: Cycle &amp; Mood 无需向开发者注册账号。应用设置和日记条目保存在你的设备本地。</p>
 
-          <h2>购买和订阅</h2>
-          <p>Period Tracker: Cycle &amp; Mood 1.0 版本不提供购买或订阅。</p>
+          <h2>可选的一次性购买</h2>
+          <p>从 1.1 版开始，在商品可用的地区，可通过 App Store 一次购买「长周期回顾」，查看最近 365 天的记录统计和逐月汇总。无需订阅。购买前，应用会显示当地价格。全部原始记录、日历、提醒、日常记录、90 天回顾、加密备份与恢复仍然免费。使用原 Apple 账户，可在「趋势回顾」中恢复购买。购买及退款遵循 Apple App Store 条款。恢复购买会恢复功能权限，日记内容可从自己创建的备份恢复。</p>
 
           <h2>你的本地数据</h2>
           <p>你对自己输入、备份、导出或分享的信息负责。Period Tracker: Cycle &amp; Mood 不会把日记上传给 Oversea Startups。在抹掉应用数据、卸载应用或更换设备前，请创建并妥善保管密码保护的加密备份。我们无法恢复遗忘的备份密码。</p>
@@ -223,33 +164,208 @@
 
           <h2>联系我们</h2>
           <p>邮箱：<a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+        </section>
+        <section id="es" data-lang="es" lang="es">
+          <h1>Condiciones de uso</h1>
+          <p class="meta">Para Period Tracker: Cycle &amp; Mood. Última actualización el <span style="white-space: nowrap">12 de diciembre de 2026</span>.</p>
+          <p>Estas condiciones rigen el acceso y el uso de Period Tracker: Cycle &amp; Mood, un servicio de Oversea Startups. Al usar el servicio, aceptas estas condiciones.</p>
 
+          <h2>Uso del servicio</h2>
+          <p>Aceptas usar Period Tracker: Cycle &amp; Mood únicamente con fines lícitos y conforme a estas condiciones, las leyes aplicables y las reglas de la plataforma.</p>
+
+          <h2>Cuentas</h2>
+          <p>Period Tracker: Cycle &amp; Mood no requiere una cuenta con el desarrollador. Los ajustes y el diario se guardan en tu dispositivo.</p>
+
+          <h2>Compra única opcional</h2>
+          <p>A partir de la versión 1.1 y donde esté disponible, una sola compra de «Historial ampliado» en App Store permite consultar el resumen de los últimos 365 días y los totales por mes. No hay suscripción recurrente. La app muestra el precio local antes de comprar. Los registros originales, el calendario, los recordatorios, los registros diarios, el resumen de 90 días, las copias cifradas y su restauración siguen siendo gratis. Para recuperar el acceso, abre Tus patrones con la misma Cuenta de Apple y toca Restaurar compras. Las compras y los reembolsos se rigen por las condiciones de App Store de Apple. Restaurar una compra recupera el acceso a la función. Para recuperar el diario necesitas una copia que hayas creado por separado.</p>
+
+          <h2>Tus datos locales</h2>
+          <p>Eres responsable de los datos que introduces, respaldas, exportas o compartes. Period Tracker: Cycle &amp; Mood no envía entradas del diario a Oversea Startups. Antes de borrar los datos, desinstalar la app o cambiar de dispositivo, crea una copia cifrada con contraseña y guárdala en un lugar seguro. Si olvidas la contraseña de la copia, no podemos recuperarla.</p>
+
+          <h2>Uso permitido</h2>
+          <ul>
+            <li>No uses el servicio de forma indebida, no interrumpas su funcionamiento, no hagas ingeniería inversa ni lo ataques.</li>
+            <li>No intentes eludir la seguridad, los límites de uso ni las reglas de la plataforma.</li>
+          </ul>
+
+          <h2>Condiciones adicionales</h2>
+          <ul><li>Period Tracker: Cycle &amp; Mood solo ofrece estimaciones de bienestar e información educativa. No proporciona asesoría médica, diagnósticos ni anticoncepción.</li><li>Las estimaciones del ciclo, de los días fértiles y de la ovulación pueden ser inexactas, en especial si tus ciclos son irregulares. Ante síntomas que te preocupen o dudas, consulta a un profesional de la salud.</li></ul>
+
+          <h2>Cambios en el servicio</h2>
+          <p>Podemos modificar, suspender o retirar partes del servicio. Procuraremos avisarte con una anticipación razonable si los cambios afectan de forma importante a quienes lo usan.</p>
+
+          <h2>Exclusión de garantías</h2>
+          <p>El servicio se ofrece tal como está y según su disponibilidad. En la máxima medida permitida por la ley, se excluyen las garantías de comerciabilidad, idoneidad para un fin particular y ausencia de infracción de derechos de terceros.</p>
+
+          <h2>Limitación de responsabilidad</h2>
+          <p>En la máxima medida permitida por la ley, Oversea Startups no será responsable de daños indirectos, incidentales, especiales, consecuentes o punitivos ni de pérdidas de datos, ganancias o ingresos.</p>
+
+          <h2>Terminación</h2>
+          <p>Podemos suspender o cancelar el acceso si incumples estas condiciones, generas un riesgo o usas el servicio de forma ilícita. Puedes dejar de usarlo en cualquier momento.</p>
+
+          <h2>Contacto</h2>
+          <p>Escríbenos a <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+        </section>
+        <section id="ru" data-lang="ru" lang="ru">
+          <h1>Условия использования</h1>
+          <p class="meta">Для Period Tracker: Cycle &amp; Mood. Последнее обновление — <span style="white-space: nowrap">12 декабря 2026 г.</span></p>
+          <p>Настоящие условия регулируют доступ к приложению Period Tracker: Cycle &amp; Mood компании Oversea Startups и его использование. Пользуясь сервисом, вы соглашаетесь с этими условиями.</p>
+
+          <h2>Использование сервиса</h2>
+          <p>Вы соглашаетесь использовать приложение только в законных целях и соблюдать настоящие условия, применимое законодательство и правила платформы.</p>
+
+          <h2>Учётные записи</h2>
+          <p>Создавать учётную запись у разработчика не требуется. Настройки приложения и записи дневника хранятся на вашем устройстве.</p>
+
+          <h2>Разовая покупка по желанию</h2>
+          <p>С версии 1.1 в регионах, где доступна покупка, разовая покупка функции «Расширенная история» в App Store открывает обзор за последние 365 дней и итоги по месяцам. Регулярной подписки нет. До оплаты приложение показывает местную цену. Исходные записи, календарь, напоминания, ежедневные отметки, обзор за 90 дней, зашифрованное резервное копирование и восстановление остаются бесплатными. Для восстановления доступа используйте тот же Аккаунт Apple и выберите «Восстановить покупки» в разделе «Тенденции цикла». Покупки и запросы на возврат средств регулируются условиями Apple для App Store. Восстановление покупки возвращает доступ к функции. Дневник восстанавливается отдельно из созданной вами копии.</p>
+
+          <h2>Ваши данные на устройстве</h2>
+          <p>Вы отвечаете за сведения, которые вводите, копируете, экспортируете или отправляете другим. Приложение не загружает записи дневника на серверы Oversea Startups. Перед стиранием данных, удалением приложения или сменой устройства создайте зашифрованную копию с паролем и сохраните её в надёжном месте. Восстановить забытый пароль мы не можем.</p>
+
+          <h2>Допустимое использование</h2>
+          <ul>
+            <li>Не злоупотребляйте сервисом, не нарушайте его работу, не пытайтесь провести обратную разработку или атаковать сервис.</li>
+            <li>Не пытайтесь обходить защиту, ограничения на использование или правила платформы.</li>
+          </ul>
+
+          <h2>Дополнительные условия</h2>
+          <ul><li>Приложение предоставляет только ориентировочные расчёты для наблюдения за самочувствием и образовательные материалы. Оно не заменяет медицинскую консультацию и не предназначено для диагностики или контрацепции.</li><li>Расчёты цикла, фертильных дней и овуляции могут быть неточными, особенно при нерегулярном цикле. При тревожных симптомах или вопросах о здоровье обратитесь к квалифицированному медицинскому специалисту.</li></ul>
+
+          <h2>Изменения сервиса</h2>
+          <p>Мы можем изменять, приостанавливать или прекращать работу отдельных частей сервиса. Если изменения существенно затронут пользователей, мы постараемся уведомить их заблаговременно.</p>
+
+          <h2>Отказ от гарантий</h2>
+          <p>Сервис предоставляется «как есть» и «по мере доступности». В максимально допустимых законом пределах мы отказываемся от гарантий товарной пригодности, пригодности для определённой цели и ненарушения прав третьих лиц.</p>
+
+          <h2>Ограничение ответственности</h2>
+          <p>В максимально допустимых законом пределах Oversea Startups не несёт ответственности за косвенный, случайный, особый, последующий или штрафной ущерб, а также за потерю данных, прибыли или доходов.</p>
+
+          <h2>Прекращение доступа</h2>
+          <p>Мы можем приостановить или прекратить доступ при нарушении условий, создании риска или незаконном использовании сервиса. Вы можете прекратить использование в любое время.</p>
+
+          <h2>Контакты</h2>
+          <p>Напишите нам на <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+        </section>
+        <section id="uk" data-lang="uk" lang="uk">
+          <h1>Умови використання</h1>
+          <p class="meta">Для Period Tracker: Cycle &amp; Mood. Оновлено <span style="white-space: nowrap">12 грудня 2026 року</span>.</p>
+          <p>Ці умови регулюють доступ до застосунку Period Tracker: Cycle &amp; Mood компанії Oversea Startups і його використання. Користуючись сервісом, ви погоджуєтеся з цими умовами.</p>
+
+          <h2>Використання сервісу</h2>
+          <p>Ви погоджуєтеся користуватися застосунком лише із законною метою та дотримуватися цих умов, чинного законодавства й правил платформи.</p>
+
+          <h2>Облікові записи</h2>
+          <p>Не потрібно створювати обліковий запис у розробника. Налаштування та записи щоденника зберігаються на вашому пристрої.</p>
+
+          <h2>Разова покупка за бажанням</h2>
+          <p>Починаючи з версії 1.1, у регіонах, де доступна покупка, одна оплата за «Розширена історія» в App Store відкриває огляд останніх 365 днів і підсумки за місяцями. Регулярної підписки немає. До оплати застосунок показує місцеву ціну. Усі первинні записи, календар, нагадування, щоденні позначки, огляд за 90 днів, зашифроване резервне копіювання та відновлення залишаються безплатними. Щоб повернути доступ, скористайтеся тим самим обліковим записом Apple й виберіть «Відновити покупки» в розділі «Тенденції циклу». Покупки й запити на повернення коштів регулюються умовами Apple для App Store. Відновлення покупки повертає доступ до функції. Щоденник відновлюється окремо зі створеної вами копії.</p>
+
+          <h2>Ваші локальні дані</h2>
+          <p>Ви відповідаєте за відомості, які вводите, копіюєте, експортуєте чи поширюєте. Застосунок не передає записи щоденника до Oversea Startups. Перед стиранням даних, видаленням застосунку чи заміною пристрою створіть зашифровану копію з паролем і збережіть її в надійному місці. Ми не можемо відновити забутий пароль.</p>
+
+          <h2>Дозволене використання</h2>
+          <ul>
+            <li>Не зловживайте сервісом, не порушуйте його роботу, не виконуйте зворотного розроблення й не атакуйте сервіс.</li>
+            <li>Не намагайтеся обійти захист, обмеження використання чи правила платформи.</li>
+          </ul>
+
+          <h2>Додаткові умови</h2>
+          <ul><li>Застосунок надає лише орієнтовні розрахунки для спостереження за самопочуттям та освітні матеріали. Він не замінює медичної консультації та не призначений для діагностики чи контрацепції.</li><li>Розрахунки циклу, фертильних днів і овуляції можуть бути неточними, особливо за нерегулярного циклу. Якщо вас турбують симптоми чи є запитання про здоров’я, зверніться до кваліфікованого медичного фахівця.</li></ul>
+
+          <h2>Зміни сервісу</h2>
+          <p>Ми можемо змінити, призупинити чи припинити роботу частин сервісу. Якщо зміни суттєво вплинуть на користувачів, ми намагатимемося повідомити про це завчасно.</p>
+
+          <h2>Відмова від гарантій</h2>
+          <p>Сервіс надається «як є» та «за наявності». Наскільки це дозволено законом, ми відмовляємося від гарантій товарної придатності, придатності для певної мети та непорушення прав третіх осіб.</p>
+
+          <h2>Обмеження відповідальності</h2>
+          <p>Наскільки це дозволено законом, Oversea Startups не відповідає за непрямі, випадкові, особливі, похідні чи штрафні збитки або втрату даних, прибутку чи доходу.</p>
+
+          <h2>Припинення доступу</h2>
+          <p>Ми можемо призупинити чи припинити доступ, якщо ви порушуєте умови, створюєте ризик або незаконно використовуєте сервіс. Ви можете припинити користування будь-коли.</p>
+
+          <h2>Контакти</h2>
+          <p>Напишіть нам на <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+        </section>
+        <section id="zh-Hant" data-lang="zh-Hant" lang="zh-Hant">
+          <h1>服務條款</h1>
+          <p class="meta">適用於 Period Tracker: Cycle &amp; Mood。更新於 <span style="white-space: nowrap">2026 年 12 月 12 日</span>。</p>
+          <p>本條款適用於你存取和使用 Oversea Startups 提供的 Period Tracker: Cycle &amp; Mood。使用服務代表你同意本條款。</p>
+
+          <h2>使用服務</h2>
+          <p>你同意僅基於合法目的使用本 App，並遵守本條款、適用法令及平台規則。</p>
+
+          <h2>帳號</h2>
+          <p>使用本 App 無須向開發者註冊帳號。App 設定和日記都儲存在你的裝置上。</p>
+
+          <h2>可選的一次性購買</h2>
+          <p>自 1.1 版起，供應此商品的地區可在 App Store 一次購買「長週期回顧」，解鎖最近 365 天的回顧與逐月統計，不會定期續訂。App 在購買前會顯示當地價格。所有原始記錄、日曆、提醒、每日記錄、90 天回顧、加密備份與還原功能都維持免費。使用原 Apple 帳號，在「趨勢回顧」選擇「恢復購買」即可恢復使用權。購買與退款請求依 Apple 的 App Store 條款辦理。恢復購買只會恢復功能使用權，日記資料需另用你建立的備份還原。</p>
+
+          <h2>你的本機資料</h2>
+          <p>你須為輸入、備份、匯出或分享的資訊負責。App 不會將日記上傳給 Oversea Startups。清除資料、刪除 App 或更換裝置前，請先建立受密碼保護的加密備份並妥善保管。若忘記備份密碼，我們無法協助找回。</p>
+
+          <h2>合理使用</h2>
+          <ul>
+            <li>請勿濫用、干擾、逆向工程或攻擊本服務。</li>
+            <li>請勿嘗試規避安全措施、使用限制或平台規則。</li>
+          </ul>
+
+          <h2>其他產品條款</h2>
+          <ul><li>本 App 僅提供日常健康估算和衛教資訊，不提供醫療建議、診斷或避孕功能。</li><li>週期、易孕期和排卵日的估算可能不準確，週期不規律時尤其如此。若有讓你擔心的症狀或疑問，請諮詢合格的醫療專業人員。</li></ul>
+
+          <h2>服務變更</h2>
+          <p>我們可能修改、暫停或終止部分服務。若變更對使用者有重大影響，我們會盡力提前於合理時間內通知。</p>
+
+          <h2>免責聲明</h2>
+          <p>本服務按現況及可用狀態提供。在法律允許的最大範圍內，我們不保證適銷性、特定目的的適用性或不侵害第三人權利。</p>
+
+          <h2>責任限制</h2>
+          <p>在法律允許的最大範圍內，Oversea Startups 不對間接、附帶、特殊、衍生或懲罰性損害，或資料、利潤或營收損失負責。</p>
+
+          <h2>終止服務</h2>
+          <p>若你違反條款、造成風險或違法使用服務，我們可能暫停或終止你的存取權。你可以隨時停止使用。</p>
+
+          <h2>聯絡我們</h2>
+          <p>請來信 <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
         </section>
       </article>
     </div>
   </main>
-  <footer>
-    <div class="wrap">Last updated: 2026-07-20</div>
+  <footer lang="en">
+    <div class="wrap">Oversea Startups · Period Tracker: Cycle &amp; Mood</div>
   </footer>
   <script>
     (function () {
-      var params = new URLSearchParams(window.location.search);
-      var initial = params.get("lang") || localStorage.getItem("legal-pages-lang") || "en";
-      function setLang(lang) {
-        if (lang !== "zh") lang = "en";
-        document.body.setAttribute("data-current-lang", lang);
-        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        localStorage.setItem("legal-pages-lang", lang);
-        document.querySelectorAll("[data-set-lang]").forEach(function (button) {
-          button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
+      var labels = {
+        en:["Support","Privacy","Terms","Language"],
+        es:["Ayuda","Privacidad","Condiciones","Idioma"],
+        ru:["Помощь","Конфиденциальность","Условия","Язык"],
+        uk:["Довідка","Конфіденційність","Умови","Мова"],
+        zh:["帮助","隐私政策","服务条款","语言"],
+        "zh-Hant":["使用說明","隱私權政策","服務條款","語言"]
+      };
+      var languages = document.getElementById("language");
+      var requested = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+      function display(locale) {
+        var key = locale.split("-")[0].toLowerCase();
+        if (key === "zh" && /^zh-(Hant|TW|HK|MO)/i.test(locale)) key = "zh-Hant";
+        if (!Object.prototype.hasOwnProperty.call(labels, key)) key = "en";
+        var visible = document.getElementById(key) || document.getElementById(key === "zh-Hant" ? "zh" : "en");
+        var names = labels[visible.id];
+        document.querySelectorAll("main section").forEach(function (s) { s.hidden = s !== visible; });
+        document.documentElement.lang = visible.lang;
+        document.title = visible.querySelector("h1").textContent + " · Period Tracker";
+        document.querySelectorAll("nav a").forEach(function (a, i) { a.textContent = names[i]; });
+        document.querySelectorAll("a[data-page]").forEach(function (a) {
+          a.href = "./" + a.getAttribute("data-page") + ".html?lang=" + encodeURIComponent(key);
         });
+        languages.value = visible.id;
+        languages.setAttribute("aria-label", names[3]);
+        languages.hidden = false;
       }
-      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
-        button.addEventListener("click", function () {
-          setLang(button.getAttribute("data-set-lang"));
-        });
-      });
-      setLang(initial);
+      languages.addEventListener("change", function () { display(languages.value); });
+      display(requested);
     })();
   </script>
 </body>

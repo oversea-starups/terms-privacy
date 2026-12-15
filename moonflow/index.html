@@ -3,193 +3,249 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Period Tracker: Cycle &amp; Mood Legal Center | Period Tracker: Cycle &amp; Mood</title>
-  <meta name="description" content="Period Tracker: Cycle &amp; Mood Legal Center for Period Tracker: Cycle &amp; Mood">
+  <title>Private Period Tracker for iPhone | Period Tracker: Cycle &amp; Mood</title>
+  <meta name="description" content="A free period calendar and symptom journal for iPhone. Keep your entries encrypted on your device with no account or ads.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <style>
     :root {
-      color-scheme: light;
-      --bg: #f7f7f4;
-      --text: #202124;
-      --muted: #626760;
-      --line: #d9ddd2;
-      --panel: #ffffff;
-      --accent: #0f766e;
+      color-scheme: light dark;
+      --paper:#fffaf6; --wash:#fcebe5; --text:#392532; --muted:#705565;
+      --accent:#92244e; --rule:#e6cdd2; --ink:#612140;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    @media (prefers-color-scheme: dark) {
+      :root { --paper:#211820; --wash:#352331; --text:#fff3ed; --muted:#e4c8cf;
+              --accent:#ffabc9; --rule:#624755; --ink:#ffcadb; }
     }
-    header {
-      border-bottom: 1px solid var(--line);
-      background: var(--panel);
+    * { box-sizing:border-box; }
+    html { font: 100%/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin:0; color:var(--text); background:var(--paper); overflow-wrap:anywhere; }
+    .wrap { width:min(100% - 2.25rem, 46rem); margin:auto; }
+    header { background:linear-gradient(var(--wash),var(--paper)); padding:1.25rem 0 0; }
+    .brand { display:inline-flex; align-items:center; gap:.625rem; min-height:2.75rem;
+             font-weight:700; color:var(--ink); text-decoration:none; }
+    .brand::before {
+      content:""; flex:none; width:1.55rem; height:1.55rem; border-radius:50%;
+      box-shadow:inset .48rem -.15rem 0 var(--accent);
+      background:radial-gradient(circle at 72% 42%, var(--accent) 9%, transparent 11%);
+      transform:rotate(-18deg);
     }
-    .wrap {
-      width: min(920px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 0;
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    a:hover { text-decoration: underline; }
-    .brand {
-      color: var(--text);
-      font-weight: 750;
-    }
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--panel);
-    }
-    .lang-switch button {
-      border: 0;
-      border-right: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font: inherit;
-      padding: 7px 11px;
-    }
-    .lang-switch button:last-child { border-right: 0; }
-    .lang-switch button[aria-pressed="true"] {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    main {
-      padding: 44px 0 64px;
-    }
-    .document {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: clamp(22px, 4vw, 44px);
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-    h2 {
-      margin: 34px 0 10px;
-      font-size: 1.28rem;
-      line-height: 1.25;
-      letter-spacing: 0;
-    }
-    h3 {
-      margin: 24px 0 8px;
-      font-size: 1.05rem;
-      letter-spacing: 0;
-    }
-    p { margin: 0 0 14px; }
-    ul { margin: 0 0 18px 1.2rem; padding: 0; }
-    li { margin: 6px 0; }
-    .meta {
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-    .notice {
-      border-left: 4px solid var(--accent);
-      background: #eef7f4;
-      padding: 14px 16px;
-      margin: 22px 0;
-    }
-    [data-lang] { display: none; }
-    [data-current-lang="en"] [data-lang="en"],
-    [data-current-lang="zh"] [data-lang="zh"] { display: block; }
-    footer {
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      padding: 24px 0;
-      background: var(--panel);
+    a { color:var(--accent); text-underline-offset:.2em; text-decoration-thickness:1px; }
+    a:focus-visible,select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    nav { display:flex; flex-wrap:wrap; gap:.25rem 1.2rem; padding:.9rem 0;
+          border-bottom:1px solid var(--rule); align-items:center; font-weight:550; }
+    nav a { display:flex; align-items:center; min-height:2.75rem; text-decoration:none; }
+    a:hover,nav [aria-current] { text-decoration:underline; }
+    select { max-width:100%; font:inherit; font-size:1rem; margin-inline-start:auto;
+             min-height:2.75rem; color:var(--ink); border-radius:.75rem;
+             appearance:none; -webkit-appearance:none; border:1px solid var(--muted);
+             padding:.45rem 2.25rem .45rem .8rem;
+             background:linear-gradient(45deg,transparent 48%,var(--accent) 50%) right 1.1rem top 53%/.36rem .36rem no-repeat,
+                        linear-gradient(135deg,var(--accent) 48%,transparent 50%) right .75rem top 53%/.36rem .36rem no-repeat,
+                        var(--paper); }
+    section { padding:2.2rem 0 3.2rem; }
+    h1,h2,h3 { margin:0; line-height:1.27; color:var(--ink); text-wrap:pretty; }
+    h1 { font-size:clamp(1.9rem,5vw,2.65rem); margin:0 0 1rem; }
+    h2 { font-size:1.28rem; margin:2.2rem 0 .6rem; }
+    h3 { font-size:1.1rem; margin:1.7rem 0 .5rem; }
+    p,ul { margin:0 0 .9rem; }
+    ul { padding-inline-start:1.35rem; }
+    li { margin:.35rem 0; }
+    .meta,footer { color:var(--muted); }
+    .notice { background:var(--wash); border-inline-start:3px solid var(--accent);
+              border-radius:0 .9rem .9rem 0; padding:1rem; margin:1.25rem 0; }
+    .notice p:last-child { margin:0; }
+    .notice a { display:inline-flex; align-items:center; min-height:2.75rem; max-width:100%; }
+    footer { border-top:1px solid var(--rule); padding:1.2rem 0 2rem; }
+    @media (max-width:32rem) {
+      .wrap { width:calc(100% - 2rem); }
+      header { padding-top:.65rem; }
+      nav { gap:.2rem .9rem; padding:.45rem 0 .8rem; }
+      select { margin-inline-start:0; }
+      section { padding:1.6rem 0 2.5rem; }
+      h2 { margin-top:1.7rem; }
     }
   </style>
 </head>
-<body data-current-lang="en">
+<body>
   <header>
-    <div class="wrap topbar">
-      <a class="brand" href="./">Period Tracker: Cycle &amp; Mood</a>
-      <nav aria-label="Primary">
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html">Terms</a>
-        <span class="lang-switch" aria-label="Language">
-          <button type="button" data-set-lang="en" aria-pressed="true">English</button>
-          <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
-        </span>
+    <div class="wrap">
+      <a class="brand" lang="en" data-page="index" href="./index.html">Period Tracker: Cycle &amp; Mood</a>
+      <nav>
+        <a href="./index.html" data-page="index" aria-current="page">Support</a>
+        <a href="./privacy.html" data-page="privacy">Privacy</a>
+        <a href="./terms.html" data-page="terms">Terms</a>
+        <select id="language" aria-label="Language" hidden><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="zh" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option></select>
+        <noscript><a lang="en" href="#en">English</a> <a lang="es" href="#es">Español</a> <a lang="ru" href="#ru">Русский</a> <a lang="uk" href="#uk">Українська</a> <a lang="zh-Hans" href="#zh">简体中文</a> <a lang="zh-Hant" href="#zh-Hant">繁體中文</a></noscript>
       </nav>
     </div>
   </header>
   <main>
     <div class="wrap">
-      <article class="document">
-        <section data-lang="en">
-          <h1>Period Tracker: Cycle &amp; Mood Legal Center</h1>
-          <p class="meta">Last updated: 2026-07-20</p>
-          <p>Review the privacy policy and terms of service for Period Tracker: Cycle &amp; Mood.</p>
+      <article>
+        <section id="en" data-lang="en" lang="en">
+          <h1>A private period tracker for iPhone</h1>
+          <p>Track your period, symptoms and moods with a free period calendar and journal. Your entries are encrypted on your iPhone, with no account or ads.</p>
+          <p><a href="https://apps.apple.com/us/app/period-tracker-cycle-mood/id6792799725">View on the App Store</a></p>
+          <h2>How does the cycle calendar work?</h2>
+          <p><strong>Version 1.1:</strong> Start with your period date or just record how you feel. The calendar estimates cycle and fertile-window dates from the information you enter. Use it as a journal and planning aid. Estimates do not confirm ovulation or provide contraception.</p>
+          <h2>Is basic period tracking free?</h2>
+          <p>Yes. The period calendar, symptom and mood logging, and encrypted backup are included at no charge.</p>
+          <h2>How do I set a reminder?</h2>
+          <p>In version 1.1, tap the bell on Today. Pick a time and how many days in advance you want to be reminded. Save and allow notifications. If you previously declined, use Open Settings, allow notifications and return to set the reminder. A new recorded start replaces the old reminder. You can skip a cycle or turn it off.</p>
+          <h2>Can I keep a copy?</h2>
+          <p>Version 1.0: Open You → Encrypted data vault to create a password-protected backup, save it or restore an encrypted backup. This version has no in-app purchases.</p>
+          <p>In 1.1, open You, then Privacy &amp; backups. Create a password-protected backup and use Verify backup to check your password. Choose Save to Files, select a folder and check the returned filename before leaving. A temporary copy is not a saved backup. If the file is missing from Recents, use Browse to open the folder you selected. The developer cannot recover a forgotten backup password. If you encounter an error, keep the app and your backup file. Do not uninstall the app to troubleshoot.</p>
+          <p><strong>Version 1.1:</strong> On a new phone, you can also restore from the welcome screen. Compare counts and the latest recorded day before confirming. Replacing a journal removes entries missing from the backup. Reminders must be enabled again. This phone keeps the App Lock setting from its readable journal. If it was damaged, check the setting after recovery.</p>
+          <h2>What can I see for free?</h2>
+          <p><strong>Version 1.1:</strong> Open Your patterns to review the last 90 days. Tap a highlight to find the recorded days. To share a summary, review the exact text first. Only add a signal, period start count or last interval if you want it included. Check the destination in the system share sheet.</p>
+          <h2>How do I restore Extended History?</h2>
+          <p><strong>Version 1.1:</strong> Where available, one optional App Store purchase adds 365 days of summaries with monthly counts. All original entries stay free. In Your patterns, scroll down and choose Restore purchases using the original Apple Account. That restores access to the feature. To recover journal entries, use your own encrypted backup.</p>
+          <h2>Privacy and support</h2>
           <ul>
-            <li><a href="./privacy.html">Privacy Policy</a></li>
-            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a data-page="privacy" href="./privacy.html">Privacy Policy</a></li>
+            <li><a data-page="terms" href="./terms.html">Terms of Service</a></li>
           </ul>
-          <div class="notice">
-            <strong>Contact:</strong> <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a>
-          </div>
+          <div class="notice"><p>Include your iOS and app versions. Please leave out health information, journal screenshots, backups and passwords.</p><strong>Contact</strong> <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></div>
         </section>
-        <section data-lang="zh">
-          <h1>Period Tracker: Cycle &amp; Mood 法律中心</h1>
-          <p class="meta">最后更新：2026-07-20</p>
-          <p>请查看 Period Tracker: Cycle &amp; Mood 的隐私政策和服务条款。</p>
+        <section id="es" data-lang="es" lang="es">
+          <h1>Calendario menstrual privado para iPhone</h1>
+          <p>Tus registros se guardan cifrados en tu iPhone. No necesitas cuenta ni verás anuncios. El calendario, el registro de síntomas y estado de ánimo y la copia de seguridad son gratuitos. La versión 1.1 también incluye recordatorios y un resumen de 90 días sin coste.</p>
+          <p><a href="https://apps.apple.com/app/id6792799725">Ver en App Store</a></p>
+          <h2>¿Cómo empiezo?</h2>
+          <p><strong>Versión 1.1:</strong> Registra el primer día de tu período o cómo te sientes hoy. Puedes empezar sin una fecha. El calendario muestra estimaciones según tus registros y la duración que elegiste. No confirma la ovulación ni sirve como método anticonceptivo.</p>
+          <h2>¿Cómo activo un aviso?</h2>
+          <p>En la versión 1.1, toca la campana en Hoy. Elige la hora y los días de anticipación, guarda y permite las notificaciones. Si las rechazaste, toca Abrir ajustes para cambiar el permiso y vuelve a la app. Puedes omitir un ciclo. El siguiente inicio registrado reemplaza el aviso anterior.</p>
+          <h2>¿Qué puedo compartir?</h2>
+          <p><strong>Versión 1.1:</strong> En Tus patrones, toca un dato destacado para ver los días registrados. Antes de compartir, abre Vista previa del resumen, elige qué incluir y revisa el texto y el destinatario.</p>
+          <h2>¿Cómo cambio de iPhone?</h2>
+          <p>Versión 1.0: En Tú → Bóveda de datos cifrada puedes crear una copia protegida con contraseña, guardarla o restaurar una copia cifrada. Esta versión no incluye compras en la app.</p>
+          <p><strong>Versión 1.1:</strong> En Tú, abre Privacidad y copias. Elige Crear copia, usa una contraseña que puedas conservar y selecciona Guardar en Archivos. Revisa el nombre y la carpeta. Verificar respaldo permite probar la contraseña sin cambiar el diario.</p>
+          <p><strong>Versión 1.1:</strong> En el otro iPhone puedes restaurar desde la bienvenida. Compara las cantidades y el último registro antes de confirmar. Se perderán las entradas locales que no estén en la copia. Revisa el bloqueo y vuelve a activar los avisos. No podemos recuperar tu contraseña ni tu diario. Si algo falla, conserva la app y la copia.</p>
+          <h2>¿Cómo recupero Historial ampliado?</h2>
+          <p><strong>Versión 1.1:</strong> Donde esté disponible, un solo pago agrega un resumen de 365 días y totales mensuales. Tus registros originales siguen siendo gratuitos. En Tus patrones, baja hasta Restaurar compras y usa la misma cuenta de Apple. Esto recupera el acceso a la función. Para recuperar el diario necesitas tu copia cifrada.</p>
+          <h2>Ayuda por correo</h2>
+          <div class="notice"><p>Indica la versión de iOS y de la app. Evita incluir datos médicos, capturas del diario, copias de seguridad o contraseñas.</p><strong>Contacto</strong> <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></div>
+        </section>
+        <section id="ru" data-lang="ru" lang="ru">
+          <h1>Личный календарь цикла для iPhone</h1>
+          <p>Записи хранятся на iPhone в зашифрованном виде. В приложении нет рекламы, регистрация не нужна. Календарь, записи о симптомах и настроении, а также резервные копии бесплатны. В версии 1.1 бесплатно доступны и напоминания, и обзор за 90 дней.</p>
+          <p><a href="https://apps.apple.com/app/id6792799725">Открыть в App Store</a></p>
+          <h2>С чего начать?</h2>
+          <p><strong>Версия 1.1:</strong> Отметьте первый день месячных или запишите, как вы себя чувствуете. Для записи самочувствия дата начала не нужна. Прогноз в календаре зависит от ваших записей и настроек цикла. Он не подтверждает овуляцию и не подходит для контрацепции.</p>
+          <h2>Как включить напоминание?</h2>
+          <p>В версии 1.1 нажмите на колокольчик на вкладке «Сегодня». Выберите время и за сколько дней напомнить, сохраните и разрешите уведомления. Если ранее вы отказались, нажмите «Открыть настройки» и вернитесь в приложение после изменения разрешения. Цикл можно пропустить. Новая дата начала заменяет предыдущее напоминание.</p>
+          <h2>Как поделиться сводкой?</h2>
+          <p><strong>Версия 1.1:</strong> В разделе «Тенденции цикла» нажмите на показатель, чтобы увидеть дни с записями. Откройте «Предпросмотр сводки», выберите, что добавить, и проверьте текст и получателя.</p>
+          <h2>Как перенести записи на другой iPhone?</h2>
+          <p>Версия 1.0: В разделе «Вы» → «Зашифрованное хранилище данных» можно создать копию с паролем, сохранить её или восстановить данные из зашифрованной копии. В этой версии нет встроенных покупок.</p>
+          <p><strong>Версия 1.1:</strong> На вкладке «Вы» откройте «Защита и копии» и выберите «Создать резервную копию». Сохраните пароль отдельно. Сохраните файл в приложении «Файлы», проверьте имя и папку. Кнопка «Проверить копию» позволяет проверить пароль без замены дневника.</p>
+          <p><strong>Версия 1.1:</strong> На новом iPhone выберите восстановление на экране приветствия. Сверьте число записей и последнюю дату. При замене исчезнут местные записи, которых нет в копии. Проверьте блокировку и снова включите напоминания. Мы не можем восстановить ваш пароль или дневник. В случае ошибки не удаляйте приложение и копию.</p>
+          <h2>Как вернуть расширенную историю?</h2>
+          <p><strong>Версия 1.1:</strong> Там, где доступна покупка, разовый платёж открывает обзор за 365 дней и итоги по месяцам. Все исходные записи остаются бесплатными. Внизу раздела «Тенденции цикла» выберите «Восстановить покупки» с тем же Аккаунтом Apple. Это вернёт доступ к функции. Для восстановления дневника нужна ваша зашифрованная копия.</p>
+          <h2>Помощь по почте</h2>
+          <div class="notice"><p>Укажите версии iOS и приложения. Не присылайте данные о здоровье, снимки дневника, резервные копии или пароли.</p><strong>Почта</strong> <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></div>
+        </section>
+        <section id="uk" data-lang="uk" lang="uk">
+          <h1>Приватний календар циклу для iPhone</h1>
+          <p>Зашифровані записи зберігаються на вашому iPhone. Реєстрація не потрібна, реклами немає. Календар, записи про симптоми й настрій та резервне копіювання безплатні. У версії 1.1 також безплатно доступні нагадування й огляд за 90 днів.</p>
+          <p><a href="https://apps.apple.com/app/id6792799725">Відкрити в App Store</a></p>
+          <h2>З чого почати?</h2>
+          <p><strong>Версія 1.1:</strong> Позначте перший день місячних або запишіть, як почуваєтеся. Для запису самопочуття дата початку не потрібна. Прогноз у календарі залежить від ваших записів і налаштувань циклу. Він не підтверджує овуляцію і не підходить для контрацепції.</p>
+          <h2>Як увімкнути нагадування?</h2>
+          <p>У версії 1.1 торкніться дзвіночка на вкладці «Сьогодні». Виберіть час і за скільки днів нагадати. Збережіть зміни та дозвольте сповіщення. Якщо раніше ви відмовилися, торкніться «Відкрити параметри», змініть дозвіл і поверніться в застосунок. Цикл можна пропустити. Нова дата початку замінює попереднє нагадування.</p>
+          <h2>Як поділитися підсумком?</h2>
+          <p><strong>Версія 1.1:</strong> У розділі «Тенденції циклу» торкніться показника, щоб побачити дні із записами. Виберіть «Переглянути підсумок». Позначте, що хочете додати, перевірте текст і отримувача.</p>
+          <h2>Як перенести записи на інший iPhone?</h2>
+          <p>Версія 1.0: У розділі «Ви» → «Зашифроване сховище даних» можна створити резервну копію з паролем, зберегти її чи відновити дані із зашифрованої копії. У цій версії немає покупок у застосунку.</p>
+          <p><strong>Версія 1.1:</strong> На вкладці «Ви» відкрийте «Захист і копії» та виберіть «Створити резервну копію». Збережіть пароль окремо. Збережіть копію у «Файлах», перевірте назву та папку. Кнопка «Перевірити копію» дає змогу перевірити пароль без заміни щоденника.</p>
+          <p><strong>Версія 1.1:</strong> На новому iPhone виберіть відновлення на екрані привітання. Перевірте кількість записів і останню дату. Під час заміни зникнуть місцеві записи, яких немає в копії. Перевірте блокування та знову ввімкніть нагадування. Ми не можемо відновити ваш пароль або щоденник. У разі помилки не видаляйте застосунок і копію.</p>
+          <h2>Як повернути розширену історію?</h2>
+          <p><strong>Версія 1.1:</strong> Там, де доступна покупка, разова оплата відкриває огляд за 365 днів і підсумки за місяцями. Усі початкові записи залишаються безкоштовними. Унизу розділу «Тенденції циклу» виберіть «Відновити покупки» з тим самим обліковим записом Apple. Це поверне доступ до функції. Для відновлення щоденника потрібна ваша зашифрована копія.</p>
+          <h2>Допомога поштою</h2>
+          <div class="notice"><p>Укажіть версії iOS і застосунку. Не надсилайте даних про здоров’я, знімків щоденника, резервних копій чи паролів.</p><strong>Пошта</strong> <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></div>
+        </section>
+        <section id="zh" data-lang="zh" lang="zh-Hans">
+          <h1>iPhone 私密经期追踪</h1>
+          <p>在周期日历和日记中记录经期、症状与心情。记录加密保存在你的 iPhone 上。基础日记免费，无需登录，也没有广告。</p>
+          <p><a href="https://apps.apple.com/us/app/period-tracker-cycle-mood/id6792799725">在 App Store 查看</a></p>
+          <h2>周期日历如何工作？</h2>
+          <p><strong>1.1 版：</strong> 可以从经期第一天开始，也可以先记下感受。日历根据你的输入估算周期和易孕窗口，帮助你记录和安排日常。估算无法确认排卵或用于避孕。</p>
+          <h2>基础经期记录免费吗？</h2>
+          <p>经期日历、症状与心情记录和加密备份均可免费使用。</p>
+          <h2>如何设置提醒？</h2>
+          <p>在 1.1 版中，点「今天」右上角的铃铛，选择提前天数和时间，保存并允许通知。如果之前拒绝了通知，请点「打开系统设置」，允许后回到应用设置提醒。记下新的开始日时会替换旧提醒。可以跳过本周期或随时关闭。</p>
+          <h2>如何保留一份记录？</h2>
+          <p>1.0 版：在「我的」→「加密数据保险库」中，可创建并保存带密码的备份，也可恢复加密备份。此版本没有 App 内购买。</p>
+          <p>在 1.1 版中，打开「我的」里的「隐私与备份」，创建加密备份，可先点「验证备份」检查密码。点「存储到“文件”」选择文件夹，看到已保存的文件名再离开。只生成临时副本不会完成保存。如果「最近项目」中没有备份，请在「浏览」中打开之前选择的文件夹。开发者无法找回遗忘的备份密码。遇到错误时请保留应用和备份，不要卸载应用。</p>
+          <p><strong>1.1 版：</strong> 换机时也可以从欢迎页恢复。请先核对条数和最近一次记录，替换后会失去备份中没有的本机记录。恢复后需要重新开启提醒。本机日记可读时保留原有应用锁设置，原日记损坏时请在恢复后重新检查。</p>
+          <h2>如何查看免费回顾和分享摘要？</h2>
+          <p><strong>1.1 版：</strong> 打开「趋势回顾」即可查看过去 90 天的汇总。点回顾重点可查对应日期。点「预览分享摘要」，按需勾选经期开始次数、最近一次间隔或一种感受，再核对将要分享的文字和接收方。</p>
+          <h2>如何恢复长周期回顾？</h2>
+          <p><strong>1.1 版：</strong> 在提供商品的地区，可在 App Store 一次购买 365 天汇总和逐月统计。所有原始记录都可免费查看。使用原 Apple 账户，在「趋势回顾」底部选「恢复购买」恢复功能权限。要找回日记内容，请使用自己保存的加密备份。</p>
+          <h2>隐私与支持</h2>
           <ul>
-            <li><a href="./privacy.html">隐私政策</a></li>
-            <li><a href="./terms.html">服务条款</a></li>
+            <li><a data-page="privacy" href="./privacy.html">隐私政策</a></li>
+            <li><a data-page="terms" href="./terms.html">服务条款</a></li>
           </ul>
-          <div class="notice">
-            <strong>联系邮箱：</strong> <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a>
-          </div>
+          <div class="notice"><p>请说明 iOS 和应用版本。为保护隐私，请勿附上健康资料、日记截图、备份或密码。</p><strong>联系邮箱</strong> <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></div>
+        </section>
+        <section id="zh-Hant" data-lang="zh-Hant" lang="zh-Hant">
+          <h1>iPhone 私密經期日曆</h1>
+          <p>紀錄加密儲存在你的 iPhone 上，不用註冊，也沒有廣告。日曆、症狀和心情紀錄與加密備份均可免費使用。1.1 版另提供免費提醒和最近 90 天的回顧。</p>
+          <p><a href="https://apps.apple.com/app/id6792799725">在 App Store 查看</a></p>
+          <h2>如何開始？</h2>
+          <p><strong>1.1 版：</strong> 記下經期第一天，或先記下今天的感受。沒有開始日期也能記錄心情。日曆會根據紀錄和個人設定估算日期。估算無法確認排卵，也不能用來避孕。</p>
+          <h2>如何設定提醒？</h2>
+          <p>在 1.1 版點「今天」右上角的鈴鐺，設定提前天數與時間，儲存後允許通知。如果先前已拒絕，點「打開系統設定」允許通知，再回到 App 設定提醒。可以略過本週期。記下新開始日後會取代舊提醒。</p>
+          <h2>分享前能看到哪些內容？</h2>
+          <p><strong>1.1 版：</strong> 在「趨勢回顧」點選回顧重點，能查看有紀錄的日期。點「預覽分享摘要」，選擇想加入的統計項目，傳送前核對文字與接收對象。</p>
+          <h2>換 iPhone 怎麼保留日記？</h2>
+          <p>1.0 版：在「我的」→「加密數據保險庫」中，可建立並儲存有密碼保護的備份，也可還原加密備份。此版本沒有 App 內購買。</p>
+          <p><strong>1.1 版：</strong> 前往「我的」裡的「隱私與備份」，建立有密碼保護的備份，將密碼另存於安全的地方。選擇「儲存到『檔案』」，確認檔名與資料夾。點「驗證備份」可以檢查密碼，原本的日記會保留。</p>
+          <p><strong>1.1 版：</strong> 在新 iPhone 上，可從歡迎畫面還原。先核對筆數和最近的紀錄。取代後，備份中沒有的本機紀錄都會消失。還原後請檢查 App 鎖並重新開啟提醒。開發者無法找回密碼或日記。遇到錯誤時，請保留 App 和備份。</p>
+          <h2>如何恢復長週期回顧？</h2>
+          <p><strong>1.1 版：</strong> 在提供這項商品的地區，一次購買即可查看過去 365 天的回顧與逐月統計。所有原始紀錄都能免費查看。使用原先購買的 Apple 帳號，在「趨勢回顧」底部選擇「恢復購買」即可恢復功能權限。若要還原日記，請使用自己的加密備份。</p>
+          <h2>聯絡支援</h2>
+          <div class="notice"><p>請說明 iOS 和 App 版本。為保護隱私，請勿附上健康資料、日記截圖、備份或密碼。</p><strong>電子郵件</strong> <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></div>
         </section>
       </article>
     </div>
   </main>
-  <footer>
-    <div class="wrap">Last updated: 2026-07-20</div>
+  <footer lang="en">
+    <div class="wrap">Oversea Startups · Period Tracker: Cycle &amp; Mood</div>
   </footer>
   <script>
     (function () {
-      var params = new URLSearchParams(window.location.search);
-      var initial = params.get("lang") || localStorage.getItem("legal-pages-lang") || "en";
-      function setLang(lang) {
-        if (lang !== "zh") lang = "en";
-        document.body.setAttribute("data-current-lang", lang);
-        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        localStorage.setItem("legal-pages-lang", lang);
-        document.querySelectorAll("[data-set-lang]").forEach(function (button) {
-          button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
+      var labels = {
+        en:["Support","Privacy","Terms","Language"],
+        es:["Ayuda","Privacidad","Condiciones","Idioma"],
+        ru:["Помощь","Конфиденциальность","Условия","Язык"],
+        uk:["Довідка","Конфіденційність","Умови","Мова"],
+        zh:["帮助","隐私政策","服务条款","语言"],
+        "zh-Hant":["使用說明","隱私權政策","服務條款","語言"]
+      };
+      var languages = document.getElementById("language");
+      var requested = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+      function display(locale) {
+        var key = locale.split("-")[0].toLowerCase();
+        if (key === "zh" && /^zh-(Hant|TW|HK|MO)/i.test(locale)) key = "zh-Hant";
+        if (!Object.prototype.hasOwnProperty.call(labels, key)) key = "en";
+        var visible = document.getElementById(key) || document.getElementById(key === "zh-Hant" ? "zh" : "en");
+        var names = labels[visible.id];
+        document.querySelectorAll("main section").forEach(function (s) { s.hidden = s !== visible; });
+        document.documentElement.lang = visible.lang;
+        document.title = visible.querySelector("h1").textContent + " · Period Tracker";
+        document.querySelectorAll("nav a").forEach(function (a, i) { a.textContent = names[i]; });
+        document.querySelectorAll("a[data-page]").forEach(function (a) {
+          a.href = "./" + a.getAttribute("data-page") + ".html?lang=" + encodeURIComponent(key);
         });
+        languages.value = visible.id;
+        languages.setAttribute("aria-label", names[3]);
+        languages.hidden = false;
       }
-      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
-        button.addEventListener("click", function () {
-          setLang(button.getAttribute("data-set-lang"));
-        });
-      });
-      setLang(initial);
+      languages.addEventListener("change", function () { display(languages.value); });
+      display(requested);
     })();
   </script>
 </body>
