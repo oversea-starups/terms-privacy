@@ -154,6 +154,17 @@
           </div>
           <h2>Support</h2>
           <p>For product support, privacy requests, or account questions, email us at the address above. Include no sensitive information that is not needed for your request.</p>
+          <section id="versions-en" aria-labelledby="versions-en-heading">
+            <h2 id="versions-en-heading">Help by app version</h2>
+            <p>Choose the version shown in your app. Earlier users can still read the original version 1.0 policy and terms.</p>
+            <h3>Version 1.0</h3>
+            <p><a href="./privacy.html?lang=en#privacy-1-0-en">Privacy policy for 1.0</a> · <a href="./terms.html?lang=en#terms-1-0-en">Terms for 1.0</a></p>
+            <h3 id="index-1-2-en" data-b6-version="en">Version 1.2</h3>
+            <p>SimplyDraw 1.2 requires iOS or iPadOS 15 or later. You can start with built-in lessons and keep your practice on this device without signing in.</p>
+            <p><a href="./privacy.html?version=1.2&amp;lang=en#privacy-1-2-en">Privacy policy for 1.2</a> · <a href="./terms.html?version=1.2&amp;lang=en#terms-1-2-en">Terms for 1.2</a></p>
+            <h3>Account, local data and subscriptions</h3>
+            <p>See <a href="./privacy.html?version=1.2&amp;lang=en#account-controls-en">how to clear local guest data or request account deletion</a>. For billing, <a href="https://support.apple.com/en-us/118428">manage your Apple subscription separately</a>. If you need help, use the support email above. Do not include your password or payment details.</p>
+          </section>
         </section>
         <section data-lang="zh">
           <h1>零基础学画画：纸上分步教程法律中心</h1>
@@ -168,32 +179,60 @@
           </div>
           <h2>支持</h2>
           <p>如需产品支持、隐私协助或账号帮助，请通过上方邮箱联系我们。请勿提供与请求无关的敏感信息。</p>
+          <section id="versions-zh" aria-labelledby="versions-zh-heading">
+            <h2 id="versions-zh-heading">按 App 版本查看</h2>
+            <p>请按 App 中显示的版本查看。旧版用户仍可查阅原有的 1.0 版隐私政策和服务条款。</p>
+            <h3>1.0 版</h3>
+            <p><a href="./privacy.html?lang=zh#privacy-1-0-zh">1.0 版隐私政策</a> · <a href="./terms.html?lang=zh#terms-1-0-zh">1.0 版服务条款</a></p>
+            <h3 id="index-1-2-zh" data-b6-version="zh">1.2 版</h3>
+            <p>SimplyDraw 1.2 需要 iOS 或 iPadOS 15 或以上版本。无需登录即可开始内置课程，并把练习保存在本机。</p>
+            <p><a href="./privacy.html?version=1.2&amp;lang=zh#privacy-1-2-zh">1.2 版隐私政策</a> · <a href="./terms.html?version=1.2&amp;lang=zh#terms-1-2-zh">1.2 版服务条款</a></p>
+            <h3>账号、本机数据和订阅</h3>
+            <p>查看<a href="./privacy.html?version=1.2&amp;lang=zh#account-controls-zh">如何清除本地游客数据或发起账号删除请求</a>。订阅扣费请<a href="https://support.apple.com/zh-cn/118428">在 Apple 账户中另外管理</a>。如需帮助，请使用上方邮箱，不要提供密码或支付信息。</p>
+          </section>
         </section>
       </article>
     </div>
   </main>
   <footer>
-    <div class="wrap">Last updated: 2026-07-29</div>
+    <div class="wrap">
+      <span data-lang="en">Version 1.0 text dated July 29, 2026. Version 1.2 notes are above.</span>
+      <span data-lang="zh">1.0 版正文日期：2026 年 7 月 29 日。1.2 版补充见上文。</span>
+    </div>
   </footer>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var initial = params.get("lang") || localStorage.getItem("legal-pages-lang") || "en";
-      function setLang(lang) {
-        if (lang !== "zh") lang = "en";
+      var saved;
+      try { saved = localStorage.getItem("legal-pages-lang"); } catch (_) {}
+      var b6 = params.get("version") === "1.2";
+      var knownHash = /^#((?:privacy|terms)-1-[02]|account-controls|index-1-2)-(en|zh)$/.exec(window.location.hash);
+      function locale(value) { return value === "zh" || value === "en" ? value : null; }
+      var initial = locale(params.get("lang")) || (knownHash && knownHash[2]) || locale(saved) ||
+        (b6 && /^zh(?:-|$)/i.test(window.navigator.language || "") ? "zh" : "en");
+      function setLang(lang, clicked) {
+        lang = locale(lang) || "en";
         document.body.setAttribute("data-current-lang", lang);
         document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        localStorage.setItem("legal-pages-lang", lang);
+        try { localStorage.setItem("legal-pages-lang", lang); } catch (_) {}
         document.querySelectorAll("[data-set-lang]").forEach(function (button) {
           button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
         });
+        var target = knownHash && document.getElementById(knownHash[1] + "-" + lang);
+        if (!target && b6) target = document.querySelector('[data-b6-version="' + lang + '"]');
+        if (clicked && (b6 || knownHash)) {
+          params.set("lang", lang);
+          try {
+            window.history.replaceState(null, "", window.location.pathname + "?" + params.toString() +
+              (target ? "#" + target.id : window.location.hash));
+          } catch (_) {}
+        }
+        if (target && typeof target.scrollIntoView === "function") target.scrollIntoView();
       }
       document.querySelectorAll("[data-set-lang]").forEach(function (button) {
-        button.addEventListener("click", function () {
-          setLang(button.getAttribute("data-set-lang"));
-        });
+        button.addEventListener("click", function () { setLang(button.getAttribute("data-set-lang"), true); });
       });
-      setLang(initial);
+      setLang(initial, false);
     })();
   </script>
 </body>

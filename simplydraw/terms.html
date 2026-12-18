@@ -143,6 +143,11 @@
       <article class="document">
         <section data-lang="en">
           <h1>Terms of Service</h1>
+          <nav class="notice" aria-label="Terms by app version">
+            <a href="./terms.html?lang=en#terms-1-0-en">Version 1.0</a>
+            <a href="./terms.html?lang=en#terms-1-2-en">Version 1.2 notes</a>
+          </nav>
+          <h2 id="terms-1-0-en">Version 1.0</h2>
           <p class="meta">For Learn to Draw on Paper. Last updated: 2026-07-29.</p>
           <p>These Terms of Service govern your access to and use of Learn to Draw on Paper, provided by Beijing baqijiuyi Technology Co., Ltd. By using the service, you agree to these terms.</p>
 
@@ -193,9 +198,24 @@
 
           <h2>Contact</h2>
           <p>Email: <a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+          <section id="terms-1-2-en" data-b6-version="en" aria-labelledby="terms-1-2-en-heading">
+            <h2 id="terms-1-2-en-heading">Version 1.2 terms</h2>
+            <p>These service terms apply to version 1.2. The original version 1.0 terms remain above.</p>
+            <h3>Free use and optional subscriptions</h3>
+            <p>Try built-in starter lessons without an account or paid plan. Where available, SimplyDraw Premium is offered through monthly or annual App Store subscriptions. Apple displays the price, currency and billing period that apply to you before you confirm a purchase. Auto-renewing subscriptions renew unless canceled. <a href="https://support.apple.com/en-us/118428">Manage or cancel your subscription with Apple</a>.</p>
+            <h3>Restore and account settings</h3>
+            <p>Signing in or completing a device check does not start a purchase. To check a previous purchase, use Restore purchases in the app with the Apple Account used to buy it. Requesting to <a href="./privacy.html?version=1.2&amp;lang=en#account-controls-en">delete a SimplyDraw account</a> is separate from managing an Apple subscription.</p>
+            <h3>App license</h3>
+            <p>Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a> governs licensing of the App Store app. These terms apply to the SimplyDraw service.</p>
+          </section>
         </section>
         <section data-lang="zh">
           <h1>服务条款</h1>
+          <nav class="notice" aria-label="按版本查看服务条款">
+            <a href="./terms.html?lang=zh#terms-1-0-zh">1.0 版</a>
+            <a href="./terms.html?lang=zh#terms-1-2-zh">1.2 版补充</a>
+          </nav>
+          <h2 id="terms-1-0-zh">1.0 版</h2>
           <p class="meta">适用于“零基础学画画：纸上分步教程”。最后更新：2026-07-29。</p>
           <p>本服务条款适用于你访问和使用由 Beijing baqijiuyi Technology Co., Ltd 提供的“零基础学画画：纸上分步教程”。使用本服务即表示你同意本条款。</p>
 
@@ -246,32 +266,59 @@
 
           <h2>联系我们</h2>
           <p>邮箱：<a href="mailto:vokie123@gmail.com">vokie123@gmail.com</a></p>
+          <section id="terms-1-2-zh" data-b6-version="zh" aria-labelledby="terms-1-2-zh-heading">
+            <h2 id="terms-1-2-zh-heading">1.2 版服务条款</h2>
+            <p>本节为适用于 1.2 版的服务条款。上方保留了原有的 1.0 版条款。</p>
+            <h3>免费使用和可选订阅</h3>
+            <p>无需注册或付费即可体验内置入门课程。在提供订阅的地区，可通过 App Store 选择 SimplyDraw Premium 月度或年度方案。购买前，Apple 会显示适用于你的价格、币种和计费周期。自动续期订阅会续订，除非你取消。你可以<a href="https://support.apple.com/zh-cn/118428">在 Apple 账户中管理或取消订阅</a>。</p>
+            <h3>恢复购买和账号设置</h3>
+            <p>登录或完成设备验证不会发起购买。查询以前的购买，请用购买时的 Apple 账户，在 App 中选择「恢复购买」。<a href="./privacy.html?version=1.2&amp;lang=zh#account-controls-zh">发起 SimplyDraw 账号删除请求</a>与管理 Apple 订阅是两件事。</p>
+            <h3>App 许可</h3>
+            <p>App Store 应用许可适用<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准最终用户许可协议</a>。本条款适用于 SimplyDraw 服务。</p>
+          </section>
         </section>
       </article>
     </div>
   </main>
   <footer>
-    <div class="wrap">Last updated: 2026-07-29</div>
+    <div class="wrap">
+      <span data-lang="en">Version 1.0 text dated July 29, 2026. Version 1.2 notes are above.</span>
+      <span data-lang="zh">1.0 版正文日期：2026 年 7 月 29 日。1.2 版补充见上文。</span>
+    </div>
   </footer>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var initial = params.get("lang") || localStorage.getItem("legal-pages-lang") || "en";
-      function setLang(lang) {
-        if (lang !== "zh") lang = "en";
+      var saved;
+      try { saved = localStorage.getItem("legal-pages-lang"); } catch (_) {}
+      var b6 = params.get("version") === "1.2";
+      var knownHash = /^#((?:privacy|terms)-1-[02]|account-controls|index-1-2)-(en|zh)$/.exec(window.location.hash);
+      function locale(value) { return value === "zh" || value === "en" ? value : null; }
+      var initial = locale(params.get("lang")) || (knownHash && knownHash[2]) || locale(saved) ||
+        (b6 && /^zh(?:-|$)/i.test(window.navigator.language || "") ? "zh" : "en");
+      function setLang(lang, clicked) {
+        lang = locale(lang) || "en";
         document.body.setAttribute("data-current-lang", lang);
         document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hans" : "en");
-        localStorage.setItem("legal-pages-lang", lang);
+        try { localStorage.setItem("legal-pages-lang", lang); } catch (_) {}
         document.querySelectorAll("[data-set-lang]").forEach(function (button) {
           button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
         });
+        var target = knownHash && document.getElementById(knownHash[1] + "-" + lang);
+        if (!target && b6) target = document.querySelector('[data-b6-version="' + lang + '"]');
+        if (clicked && (b6 || knownHash)) {
+          params.set("lang", lang);
+          try {
+            window.history.replaceState(null, "", window.location.pathname + "?" + params.toString() +
+              (target ? "#" + target.id : window.location.hash));
+          } catch (_) {}
+        }
+        if (target && typeof target.scrollIntoView === "function") target.scrollIntoView();
       }
       document.querySelectorAll("[data-set-lang]").forEach(function (button) {
-        button.addEventListener("click", function () {
-          setLang(button.getAttribute("data-set-lang"));
-        });
+        button.addEventListener("click", function () { setLang(button.getAttribute("data-set-lang"), true); });
       });
-      setLang(initial);
+      setLang(initial, false);
     })();
   </script>
 </body>
